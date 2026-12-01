@@ -442,6 +442,90 @@
   .bgm-share:active{color:var(--accent);border-color:var(--accent-line)}
   .bgm-count{font-size:10.5px;color:var(--muted-2);font-variant-numeric:tabular-nums}
 
+  /* ---------- 12월 챌린지 ---------- */
+  .ch-goal{font-size:9.5px;font-weight:800;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(201,255,77,.2);border-radius:999px;padding:2.5px 7px;letter-spacing:.01em;margin-left:2px}
+  .ch-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 13px}
+  .ch-big{font-size:27px;font-weight:800;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums}
+  .ch-big small{font-size:12px;font-weight:700;color:var(--muted-2);letter-spacing:0;margin-left:3px}
+  .ch-note{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:-.01em;text-align:right;line-height:1.4}
+  .ch-note em{font-style:normal;color:var(--accent);font-weight:700}
+  .stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .stamp{aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#4C525C;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.13);position:relative}
+  .stamp.on{background:linear-gradient(150deg,var(--accent),var(--accent-2));border:0;color:#0B0D08;box-shadow:0 4px 12px rgba(201,255,77,.16)}
+  .stamp.on svg{width:12px;height:12px}
+  .stamp.on.today::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--accent-line)}
+  .ch-todaybar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
+  .ch-todaybar b{font-size:13px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .ch-todaybar span{font-size:10.5px;color:var(--muted-2);letter-spacing:-.01em}
+  .ch-acts{display:flex;gap:7px;margin-top:12px}
+  .ch-go{flex:1;height:44px;border-radius:12px;background:linear-gradient(150deg,var(--accent),var(--accent-2));color:#0B0D08;font-weight:800;font-size:13px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 6px 18px rgba(201,255,77,.15)}
+  .ch-go:active{transform:scale(.995)}
+  .ch-go.done{background:rgba(255,255,255,.05);border:1px solid var(--line-2);color:#E3E7EB;box-shadow:none}
+  .ch-story{flex:0 0 auto;height:44px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#D6DBE1;font-size:12px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+  .ch-story svg{width:13px;height:13px}
+  .ch-story:active{border-color:var(--accent-line);color:var(--accent)}
+  .ch-reward{display:flex;gap:7px;align-items:flex-start;margin:11px 0 0;padding:10px 11px;border-radius:11px;background:rgba(201,255,77,.055);border:1px solid rgba(201,255,77,.14);font-size:10.5px;line-height:1.6;color:#D9E1C6;letter-spacing:-.01em}
+  .ch-reward b{color:var(--accent);font-weight:700}
+
+  /* ---------- 랭킹 ---------- */
+  .rank-top{margin:0 0 12px;padding:12px 13px;border-radius:13px;background:linear-gradient(120deg,rgba(201,255,77,.11),rgba(201,255,77,.025));border:1px solid rgba(201,255,77,.17);font-size:12px;font-weight:600;color:#E4EBD3;letter-spacing:-.02em;line-height:1.5}
+  .rank-top b{color:var(--accent);font-weight:800}
+  .rank-top .rk-when{color:var(--muted);font-weight:600}
+  .seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);margin-bottom:9px}
+  .seg button{flex:1;height:31px;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.02em}
+  .seg button.on{background:rgba(255,255,255,.09);color:#F1F4F7}
+  .rk{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .rk:last-child{border-bottom:0;padding-bottom:2px}
+  .rk-n{width:20px;flex:0 0 auto;text-align:center;font-size:11px;font-weight:800;color:var(--muted-2);font-variant-numeric:tabular-nums}
+  .rk.p1 .rk-n,.rk.p2 .rk-n,.rk.p3 .rk-n{color:var(--accent)}
+  .rk-name{flex:1;min-width:0;font-size:12.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rk.me .rk-name{color:var(--accent)}
+  .rk.me .rk-name::after{content:"나";font-size:8.5px;font-weight:800;color:#0B0D08;background:var(--accent);border-radius:4px;padding:1px 4px;margin-left:5px;vertical-align:1.5px;letter-spacing:0}
+  .rk-v{flex:0 0 auto;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .rk-v small{font-size:9.5px;font-weight:700;color:var(--muted-2);margin-left:1px}
+  .rank-foot{margin:11px 0 0;font-size:10px;color:var(--muted-2);text-align:center;letter-spacing:-.01em;line-height:1.5}
+
+  /* ---------- 입력 시트 공통 (인증 · 스토리 카드) ---------- */
+  .sheet-scrim{position:fixed;inset:0;z-index:70;background:rgba(3,4,6,.7);opacity:0;pointer-events:none;transition:opacity .24s ease;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+  .sheet-scrim.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:50%;bottom:0;z-index:71;width:100%;max-width:430px;
+    display:flex;flex-direction:column;max-height:92dvh;
+    padding:9px 16px calc(15px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#171A20 0%,#0A0B0E 82%);
+    border:1px solid var(--line-2);border-bottom:0;border-radius:26px 26px 0 0;
+    box-shadow:0 -20px 60px rgba(0,0,0,.62);
+    transform:translate(-50%,104%);transition:transform .32s cubic-bezier(.32,.72,0,1),visibility 0s .34s;visibility:hidden;
+  }
+  .sheet.on{transform:translate(-50%,0);visibility:visible;transition:transform .32s cubic-bezier(.32,.72,0,1),visibility 0s 0s}
+  .sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0;flex:1 1 auto}
+  .km-row{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+  .km-row:focus-within{border-color:var(--accent-line);background:#1E222A}
+  .km-row input{flex:1;min-width:0;background:none;border:0;outline:none;font-size:26px;font-weight:800;letter-spacing:-.045em;color:var(--text);padding:8px 0;-webkit-appearance:none;appearance:none}
+  .km-row input::-webkit-outer-spin-button,.km-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .km-row span{font-size:13px;font-weight:700;color:var(--muted-2)}
+  .km-chips{display:flex;gap:6px;margin-top:8px}
+  .km-chips button{flex:1;height:32px;border-radius:9px;background:rgba(255,255,255,.045);border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+  .km-chips button:active{border-color:var(--accent-line);color:var(--accent)}
+  .chk-photo{display:flex;gap:9px;align-items:center}
+  .chk-photo .pm{padding:0;width:76px;height:76px;border-radius:13px;overflow:hidden;border:1px solid var(--line-2);background:var(--surface-2);position:relative;flex:0 0 auto}
+  .chk-photo .pm img{width:100%;height:100%;object-fit:cover;display:block}
+  .chk-photo .pm span{position:absolute;right:3px;bottom:3px;font-size:8.5px;font-weight:700;color:#0B0D08;background:rgba(201,255,77,.9);border-radius:5px;padding:1px 5px}
+  .chk-photo .padd{width:76px;height:76px;border-radius:13px;border:1px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.02);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9.5px;font-weight:600;flex:0 0 auto}
+  .chk-photo .padd svg{width:16px;height:16px}
+  .chk-photo .padd:active{border-color:var(--accent-line);color:var(--accent)}
+  .chk-hint{margin:7px 0 0;font-size:10px;color:var(--muted-2);line-height:1.5}
+  .story-img{width:100%;border-radius:14px;display:block;border:1px solid var(--line-2);background:#0B0C0F}
+  .story-acts{display:flex;gap:8px;margin-top:13px;flex:0 0 auto}
+  .story-acts .btn-ghost{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .t-ch-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}
+  .t-ch-row:last-child{border-bottom:0}
+  .t-ch-row b{font-weight:700;letter-spacing:-.02em}
+  .t-ch-row span{color:var(--muted-2);font-size:10.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .t-ch-row i{font-style:normal;margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent)}
+  .shots-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+  .shots-wrap img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -488,6 +572,46 @@
           <span id="m-remain">20회 남음</span>
         </div>
       </div>
+    </section>
+
+    <!-- 12월 챌린지 -->
+    <section class="card ch" id="ch-card" aria-label="12월 개인운동 챌린지">
+      <div class="card-hd">
+        <div class="card-title" id="ch-title">12월 챌린지 <span class="ch-goal" id="ch-goal-label">12회</span></div>
+        <span class="card-sub" id="ch-count">0 / 12</span>
+      </div>
+      <div class="ch-top">
+        <div class="ch-big" id="ch-big">0<small>/ 12회</small></div>
+        <div class="ch-note" id="ch-note">12회 완주까지 12회</div>
+      </div>
+      <div class="stamps" id="ch-stamps"></div>
+      <div class="ch-todaybar">
+        <b id="ch-today">오늘 인증 전</b>
+        <span id="ch-today-sub">사진 1장 + 한 줄이면 끝</span>
+      </div>
+      <div class="ch-acts">
+        <button type="button" class="ch-go" id="ch-open">오늘 인증하기</button>
+        <button type="button" class="ch-story" id="ch-story">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5 11 15.5 16.5 9.5"/></svg>
+          스토리 카드
+        </button>
+      </div>
+      <p class="ch-reward">12월 12회 완주하면 <b>PT 1회 추가</b> 또는 <b>재등록 5만 원 할인 쿠폰</b> 중 하나.</p>
+    </section>
+
+    <!-- 랭킹 -->
+    <section class="card" id="rank-card" aria-label="12월 실시간 랭킹">
+      <div class="card-hd">
+        <div class="card-title">12월 랭킹</div>
+        <span class="card-sub" id="rank-live">실시간</span>
+      </div>
+      <p class="rank-top" id="rank-top">불러오는 중…</p>
+      <div class="seg" role="tablist" aria-label="랭킹 기준">
+        <button type="button" class="on" data-rank-tab="km" role="tab" aria-selected="true">오늘 거리</button>
+        <button type="button" data-rank-tab="stamp" role="tab" aria-selected="false">12월 출석</button>
+      </div>
+      <div id="rank-list"></div>
+      <p class="rank-foot" id="rank-foot"></p>
     </section>
 
     <!-- 오늘 운동 -->
@@ -657,6 +781,17 @@
       </button>
     </section>
 
+    <section class="card">
+      <div class="card-hd">
+        <div class="card-title">12월 챌린지 · 오늘 인증</div>
+        <span class="card-sub" id="t-ch-sum"></span>
+      </div>
+      <div id="t-ch-today"><p class="empty">불러오는 중…</p></div>
+      <button type="button" class="mini-btn" id="t-ch-shots" style="width:100%;margin-top:11px">오늘 인증 사진 보기</button>
+      <div class="shots-wrap" id="t-ch-shot-list"></div>
+      <p class="hint" id="t-ch-note"></p>
+    </section>
+
     <div class="t-actions">
       <button type="button" class="btn-ghost" id="t-reset">초기화</button>
       <button type="button" class="btn-primary" id="t-save">
@@ -733,6 +868,60 @@
   </header>
   <div data-player-slot="sheet"></div>
   <div class="pl-list" data-list="sheet"></div>
+</section>
+
+<!-- ================= 12월 챌린지 인증 SHEET ================= -->
+<input type="file" id="chk-photo-input" accept="image/*" style="display:none">
+<div class="sheet-scrim" id="chk-scrim"></div>
+<section class="sheet" id="chk-sheet" role="dialog" aria-modal="true" aria-labelledby="chk-title" aria-hidden="true">
+  <div class="bgm-grip" aria-hidden="true"></div>
+  <header class="bgm-hd">
+    <div>
+      <p class="bgm-eyebrow">12월 챌린지 · CHECK IN</p>
+      <h2 id="chk-title">오늘 개인운동 인증 <span id="chk-date"></span></h2>
+    </div>
+    <button type="button" class="bgm-x" id="chk-x" aria-label="닫기">×</button>
+  </header>
+  <div class="sheet-body">
+    <div class="field">
+      <label class="label" for="chk-km">오늘 달린 거리 (안 뛰었으면 0)</label>
+      <div class="km-row"><input id="chk-km" type="number" inputmode="decimal" min="0" max="60" step="0.1" placeholder="0"><span>km</span></div>
+      <div class="km-chips">
+        <button type="button" data-km="0">0</button>
+        <button type="button" data-km="3">3km</button>
+        <button type="button" data-km="5">5km</button>
+        <button type="button" data-km="10">10km</button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="label">인증 사진 1장</label>
+      <div class="chk-photo" id="chk-photo"></div>
+      <p class="chk-hint">워치 화면이나 런닝머신 사진이면 충분해요.</p>
+    </div>
+    <div class="field">
+      <label class="label" for="chk-memo">한 줄 메모</label>
+      <input class="input" id="chk-memo" maxlength="60" placeholder="예: 저녁 러닝 5km · 마지막 1km 페이스 업">
+    </div>
+  </div>
+  <button type="button" class="btn-primary" id="chk-save" style="margin-top:13px">인증 저장</button>
+</section>
+
+<!-- ================= 스토리 카드 SHEET ================= -->
+<div class="sheet-scrim" id="story-scrim"></div>
+<section class="sheet" id="story-sheet" role="dialog" aria-modal="true" aria-labelledby="story-title" aria-hidden="true">
+  <div class="bgm-grip" aria-hidden="true"></div>
+  <header class="bgm-hd">
+    <div>
+      <p class="bgm-eyebrow">INSTAGRAM STORY · 1080×1920</p>
+      <h2 id="story-title">스토리 카드</h2>
+    </div>
+    <button type="button" class="bgm-x" id="story-x" aria-label="닫기">×</button>
+  </header>
+  <div class="sheet-body"><img class="story-img" id="story-img" alt="인스타그램 스토리 카드 미리보기"></div>
+  <div class="story-acts">
+    <a class="btn-ghost" id="story-dl" download="klygym-story.png">이미지 저장</a>
+    <button type="button" class="btn-primary" id="story-share">공유하기</button>
+  </div>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toast-msg"></span></div>
@@ -1715,6 +1904,528 @@
     }).catch(function(){ toast("불러오지 못했어요"); });
   });
 
+  /* ================================================================
+     12월 챌린지 · 개인운동 인증 · 실시간 랭킹 · 인스타 스토리 카드
+     - 랭킹은 새 Supabase 함수 klygym_challenge_board 로 읽고,
+       인증은 klygym_challenge_checkin 으로 1인 1일 1행을 씁니다.
+       (sql/2026-12-challenge.sql — 연동 전에도 이 기기 기록으로 동작)
+     ================================================================ */
+  var CH = {
+    ym: "2026-12",        /* 챌린지 기간 — 다음 달로 넘어가면 이 두 줄만 고치면 됩니다 */
+    goal: 12,             /* 한 달 목표 출석(회) */
+    mode: "local",        /* live | local */
+    day: "",              /* 서버 기준 오늘 (KST) */
+    today: [], todayAll: [], stamps: [], mine: [],
+    members: 0, checks: 0, tab: "km"
+  };
+  var CH_KEY = KEY + "-ch";
+
+  function pad2(n){ return ("0" + n).slice(-2); }
+  function todayISO(){ var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate()); }
+  function chToday(){ return CH.day || todayISO(); }
+  function chInMonth(d){ return String(d || "").slice(0, 7) === CH.ym; }
+  function fmtKm(v){ var n = Math.round((+v || 0) * 10) / 10; return (n === Math.round(n)) ? String(Math.round(n)) : n.toFixed(1); }
+  function dayLabel(iso){
+    var m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!m) return "";
+    return (+m[2]) + "월 " + (+m[3]) + "일";
+  }
+  function chLocalRead(){
+    try{ var a = JSON.parse(localStorage.getItem(CH_KEY) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+  }
+  function chLocalWrite(a){ try{ localStorage.setItem(CH_KEY, JSON.stringify(a)); }catch(e){} }
+  function chLocalUpsert(rec){
+    var a = chLocalRead().filter(function(r){ return r.d !== rec.d; });
+    a.push(rec);
+    a.sort(function(x, y){ return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; });
+    /* 사진은 이 기기에 최근 3일치만 남깁니다(저장 공간 절약, DB 에는 전부 저장) */
+    for(var i = 0; i < a.length - 3; i++){ if(a[i].photo) a[i].photo = ""; }
+    chLocalWrite(a);
+  }
+  function chLocalPhoto(d){
+    var a = chLocalRead();
+    for(var i = 0; i < a.length; i++){ if(a[i].d === d) return a[i].photo || ""; }
+    return "";
+  }
+  /* 이번 달 내 인증 기록 (날짜·거리·메모·이 기기에 남은 사진) */
+  function chMyLogs(){
+    var src = (CH.mode === "live") ? (CH.mine || []) : chLocalRead();
+    var out = [];
+    src.forEach(function(r){
+      if(!chInMonth(r.d)) return;
+      out.push({ d: r.d, km: +r.km || 0, memo: r.memo || "", photo: chLocalPhoto(r.d) });
+    });
+    out.sort(function(a, b){ return a.d < b.d ? -1 : 1; });
+    return out;
+  }
+  function chDays(){ return chMyLogs().map(function(r){ return r.d; }); }
+  function chTodayLog(){
+    var logs = chMyLogs(), t = chToday();
+    for(var i = 0; i < logs.length; i++){ if(logs[i].d === t) return logs[i]; }
+    return null;
+  }
+  /* 서버 랭킹 없이 이 기기 기록만으로 계산 (폴백) */
+  function chLocalCompute(){
+    var logs = chLocalRead().filter(function(r){ return chInMonth(r.d); });
+    logs.sort(function(a, b){ return a.d < b.d ? -1 : 1; });
+    CH.mode = "local"; CH.day = "";
+    CH.mine = logs.map(function(r){ return { d: r.d, km: +r.km || 0, memo: r.memo || "" }; });
+    var code = state.member.code || "", nm = state.member.name || "회원";
+    var sum = 0;
+    logs.forEach(function(r){ sum += (+r.km || 0); });
+    CH.stamps = logs.length ? [{ code: code, name: nm, days: logs.length, km: sum }] : [];
+    var t = todayISO();
+    CH.today = logs.filter(function(r){ return r.d === t && (+r.km || 0) > 0; })
+                   .map(function(r){ return { code: code, name: nm, km: +r.km || 0, memo: r.memo || "" }; });
+    CH.todayAll = logs.filter(function(r){ return r.d === t; })
+                      .map(function(r){ return { code: code, name: nm, km: +r.km || 0, memo: r.memo || "", photo: !!r.photo }; });
+    CH.members = logs.length ? 1 : 0;
+    CH.checks = logs.length;
+  }
+  function chPull(){
+    var code = state.member.code;
+    if(!sb || !code){ chLocalCompute(); renderChallenge(); renderRank(); renderTrainerCh(); return Promise.resolve(); }
+    return sb.rpc("klygym_challenge_board", { p_month: CH.ym, p_code: code }).then(function(res){
+      var d = res && res.data;
+      if(!res || res.error || !d || !d.month){
+        chLocalCompute(); renderChallenge(); renderRank(); renderTrainerCh(); return;
+      }
+      CH.mode = "live";
+      CH.day = d.day || "";
+      CH.today = Array.isArray(d.today) ? d.today : [];
+      CH.todayAll = Array.isArray(d.today_all) ? d.today_all : CH.today;
+      CH.stamps = Array.isArray(d.stamps) ? d.stamps : [];
+      CH.mine = Array.isArray(d.mine) ? d.mine : [];
+      CH.members = +d.members || 0;
+      CH.checks = +d.checks || 0;
+      renderChallenge(); renderRank(); renderTrainerCh();
+    }).catch(function(){
+      chLocalCompute(); renderChallenge(); renderRank(); renderTrainerCh();
+    });
+  }
+  function chSubmit(km, memo, photo, cb){
+    chLocalUpsert({ d: todayISO(), km: km, memo: memo, photo: photo || "" });
+    if(!sb || !state.member.code){
+      chLocalCompute(); renderChallenge(); renderRank(); renderTrainerCh();
+      cb(false); return;
+    }
+    sb.rpc("klygym_challenge_checkin", {
+      p_code: state.member.code,
+      p_name: state.member.name || "회원",
+      p_km: km, p_memo: memo, p_photo: photo || null
+    }).then(function(res){
+      if(res && !res.error){ chPull().then(function(){ cb(true); }); }
+      else { chLocalCompute(); renderChallenge(); renderRank(); renderTrainerCh(); cb(false); }
+    }).catch(function(){
+      chLocalCompute(); renderChallenge(); renderRank(); renderTrainerCh(); cb(false);
+    });
+  }
+
+  var CHK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#0B0D08" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+  function renderChallenge(){
+    var box = document.getElementById("ch-stamps");
+    if(!box) return;
+    var days = chDays(), n = days.length, goal = CH.goal, today = chToday();
+    var t = chTodayLog();
+
+    document.getElementById("ch-goal-label").textContent = goal + "회";
+    document.getElementById("ch-count").textContent = n + " / " + goal;
+    document.getElementById("ch-big").innerHTML = n + '<small>/ ' + goal + '회</small>';
+    document.getElementById("ch-note").innerHTML = (goal - n) > 0
+      ? "완주까지 <em>" + (goal - n) + "회</em> 남음"
+      : "<em>완주</em> · 보상 신청하세요";
+
+    var h = "";
+    for(var i = 0; i < goal; i++){
+      var on = i < n;
+      var isToday = on && days[i] === today;
+      h += '<span class="stamp' + (on ? " on" : "") + (isToday ? " today" : "") + '">' +
+             (on ? CHK_SVG : (i + 1)) + '</span>';
+    }
+    box.innerHTML = h;
+
+    if(t){
+      document.getElementById("ch-today").textContent =
+        (t.km > 0 ? "오늘 " + fmtKm(t.km) + "km" : "오늘 인증 완료") + " · 12월 " + n + "회째";
+      document.getElementById("ch-today-sub").textContent = t.memo || "오늘 인증 저장됨";
+    } else {
+      document.getElementById("ch-today").textContent = "오늘 인증 전";
+      document.getElementById("ch-today-sub").textContent = "사진 1장 + 한 줄이면 끝";
+    }
+    var btn = document.getElementById("ch-open");
+    btn.classList.toggle("done", !!t);
+    btn.textContent = t ? "오늘 인증 수정" : "오늘 인증하기";
+  }
+
+  function renderRank(){
+    var el = document.getElementById("rank-top");
+    if(!el) return;
+    var top = CH.today || [], first = top[0], when = dayLabel(chToday());
+    var code = state.member.code;
+    if(first && (+first.km || 0) > 0){
+      el.innerHTML = '🔥 <span class="rk-when">' + esc(when) + ' 현재 1위:</span> <b>' + esc(first.name) + ' 님 (' + fmtKm(first.km) + 'km)</b>';
+    } else {
+      el.innerHTML = '🔥 <span class="rk-when">' + esc(when) + '</span><br>' +
+        ((CH.todayAll || []).length ? '아직 거리 기록이 없어요 · 첫 1위의 주인공이 되어보세요'
+                                   : '아직 오늘 인증이 없어요 · 첫 인증의 주인공이 되어보세요');
+    }
+
+    var h = "";
+    if(CH.tab === "km"){
+      if(!top.length) h = '<p class="empty">오늘 거리 기록이 아직 없습니다.</p>';
+      top.forEach(function(r, i){
+        h += '<div class="rk p' + (i + 1) + (r.code === code ? " me" : "") + '">' +
+               '<span class="rk-n">' + (i + 1) + '</span>' +
+               '<span class="rk-name">' + esc(r.name) + '</span>' +
+               '<span class="rk-v">' + fmtKm(r.km) + '<small>km</small></span></div>';
+      });
+    } else {
+      if(!CH.stamps.length) h = '<p class="empty">12월 인증 기록이 아직 없습니다.</p>';
+      CH.stamps.forEach(function(r, i){
+        h += '<div class="rk p' + (i + 1) + (r.code === code ? " me" : "") + '">' +
+               '<span class="rk-n">' + (i + 1) + '</span>' +
+               '<span class="rk-name">' + esc(r.name) + '</span>' +
+               '<span class="rk-v">' + (+r.days || 0) + '<small>회</small></span></div>';
+      });
+    }
+    document.getElementById("rank-list").innerHTML = h;
+    document.getElementById("rank-live").textContent = CH.mode === "live" ? "실시간" : "기기 기록";
+    document.getElementById("rank-foot").textContent = CH.mode === "live"
+      ? CH.members + "명 참여 · 12월 인증 " + CH.checks + "회 · 인증하면 바로 반영"
+      : "이 기기 기록만 표시 중 · 서버 랭킹 연결 전";
+  }
+
+  function renderTrainerCh(){
+    var sum = document.getElementById("t-ch-sum");
+    var box = document.getElementById("t-ch-today");
+    if(!sum || !box) return;
+    var rows = CH.todayAll || [];
+    sum.textContent = rows.length ? rows.length + "명 인증" : "오늘 0명";
+    var h = "";
+    rows.forEach(function(r){
+      h += '<div class="t-ch-row"><b>' + esc(r.name) + '</b>' +
+           '<span>' + esc(r.memo || "—") + '</span>' +
+           '<i>' + ((+r.km || 0) > 0 ? fmtKm(r.km) + "km" : "0km") + (r.photo ? " · 사진" : "") + '</i></div>';
+    });
+    box.innerHTML = h || '<p class="empty">오늘 인증한 회원이 없습니다.</p>';
+    document.getElementById("t-ch-note").textContent = CH.mode === "live"
+      ? "12월 " + CH.members + "명 참여 · 인증 " + CH.checks + "회 · 회원 화면과 같은 랭킹"
+      : "서버 랭킹 연결 전이라 이 기기 기록만 보입니다.";
+  }
+
+  /* ---------- 인증 시트 ---------- */
+  var chkSheet = document.getElementById("chk-sheet");
+  var chkScrim = document.getElementById("chk-scrim");
+  var chkPhotoSrc = "";
+
+  function renderChkPhoto(){
+    var wrap = document.getElementById("chk-photo");
+    if(!wrap) return;
+    if(chkPhotoSrc){
+      wrap.innerHTML = '<button type="button" class="pm" data-chk-pick aria-label="인증 사진 바꾸기">' +
+        '<img src="' + esc(chkPhotoSrc) + '" alt="오늘 인증 사진"><span>변경</span></button>';
+    } else {
+      wrap.innerHTML = '<button type="button" class="padd" data-chk-pick aria-label="인증 사진 추가">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 16 4.5-4.5 3.5 3.5"/><circle cx="15.5" cy="9" r="1.6"/></svg>사진 추가</button>';
+    }
+  }
+  function chkOpen(){
+    var t = chTodayLog();
+    chkPhotoSrc = (t && t.photo) ? t.photo : "";
+    document.getElementById("chk-km").value = (t && t.km) ? fmtKm(t.km) : "";
+    document.getElementById("chk-memo").value = t ? (t.memo || "") : "";
+    document.getElementById("chk-date").textContent = dayLabel(chToday());
+    document.getElementById("chk-title").firstChild.nodeValue = t ? "오늘 인증 수정 " : "오늘 개인운동 인증 ";
+    renderChkPhoto();
+    chkSheet.classList.add("on");
+    chkScrim.classList.add("on");
+    chkSheet.setAttribute("aria-hidden", "false");
+    document.body.classList.add("bgm-open");
+  }
+  function chkClose(){
+    chkSheet.classList.remove("on");
+    chkScrim.classList.remove("on");
+    chkSheet.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("bgm-open");
+  }
+  var chkPhotoInput = document.getElementById("chk-photo-input");
+  document.getElementById("chk-photo").addEventListener("click", function(e){
+    if(e.target.closest("[data-chk-pick]")) chkPhotoInput.click();
+  });
+  chkPhotoInput.addEventListener("change", function(){
+    var f = (chkPhotoInput.files || [])[0];
+    chkPhotoInput.value = "";
+    if(!f) return;
+    toast("사진을 정리하고 있어요…");
+    fileToPhoto(f, function(src){
+      if(!src){ toast("사진을 읽지 못했어요"); return; }
+      chkPhotoSrc = src;
+      renderChkPhoto();
+      toast("사진 1장을 붙였어요");
+    });
+  });
+  document.querySelectorAll("[data-km]").forEach(function(b){
+    b.addEventListener("click", function(){ document.getElementById("chk-km").value = b.getAttribute("data-km"); });
+  });
+  document.getElementById("chk-x").addEventListener("click", chkClose);
+  chkScrim.addEventListener("click", chkClose);
+  document.getElementById("ch-open").addEventListener("click", chkOpen);
+  document.getElementById("chk-save").addEventListener("click", function(){
+    var raw = document.getElementById("chk-km").value;
+    var km = Math.round(Math.max(0, Math.min(60, parseFloat(raw) || 0)) * 10) / 10;
+    var memo = (document.getElementById("chk-memo").value || "").trim().slice(0, 60);
+    var was = chTodayLog();
+    var photo = chkPhotoSrc;
+    chkClose();
+    toast("인증을 저장하고 있어요…");
+    chSubmit(km, memo, photo, function(ok){
+      if(!ok){ toast("이 기기에 저장했어요 · 서버 연결을 확인해 주세요"); return; }
+      toast(was ? "오늘 인증을 고쳤어요" : "오늘 인증 완료 · 스탬프 +1");
+    });
+  });
+  document.querySelectorAll("[data-rank-tab]").forEach(function(b){
+    b.addEventListener("click", function(){
+      CH.tab = b.getAttribute("data-rank-tab");
+      document.querySelectorAll("[data-rank-tab]").forEach(function(x){
+        var on = x.getAttribute("data-rank-tab") === CH.tab;
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      renderRank();
+    });
+  });
+  document.getElementById("t-ch-shots").addEventListener("click", function(){
+    var wrap = document.getElementById("t-ch-shot-list");
+    if(!sb){ toast("DB 연결을 확인해 주세요"); return; }
+    if(wrap.dataset.on === "1"){ wrap.innerHTML = ""; wrap.dataset.on = "0"; return; }
+    toast("오늘 인증 사진을 불러오고 있어요…");
+    sb.rpc("klygym_challenge_shots", { p_day: null }).then(function(res){
+      var rows = (res && !res.error && Array.isArray(res.data)) ? res.data : [];
+      var h = "";
+      rows.forEach(function(r){ if(r.photo) h += '<img src="' + esc(r.photo) + '" alt="' + esc(r.name) + ' 인증 사진">'; });
+      wrap.innerHTML = h || '<p class="empty">오늘 올라온 인증 사진이 없습니다.</p>';
+      wrap.dataset.on = "1";
+    }).catch(function(){ toast("사진을 불러오지 못했어요"); });
+  });
+
+  /* ---------- 인스타 스토리 카드 (Canvas 1080×1920) ---------- */
+  var STORY_W = 1080, STORY_H = 1920;
+  var storyCanvas = null;
+  var storySheet = document.getElementById("story-sheet");
+  var storyScrim = document.getElementById("story-scrim");
+
+  function sFont(size, weight){
+    return (weight || 800) + " " + size + 'px "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  }
+  function sRound(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function sSpaced(ctx, text, x, y, gap){
+    var cx = x;
+    for(var i = 0; i < text.length; i++){ ctx.fillText(text[i], cx, y); cx += ctx.measureText(text[i]).width + gap; }
+  }
+  function sLoad(src){
+    return new Promise(function(res){
+      if(!src) return res(null);
+      var im = new Image();
+      im.onload = function(){ res(im); };
+      im.onerror = function(){ res(null); };
+      im.src = src;
+    });
+  }
+  function storyDate(iso){
+    var m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!m) return "";
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return m[1] + ". " + m[2] + ". " + m[3] + " " + weekday[d.getDay()];
+  }
+  function buildStory(){
+    var t = chTodayLog();
+    var n = chDays().length, goal = CH.goal;
+    var km = t ? (+t.km || 0) : 0;
+    var photo = (t && t.photo) ? t.photo : "";
+    var name = state.member.name || "회원";
+    var top = (CH.today || [])[0];
+    var rank1 = !!(CH.mode === "live" && top && top.code === state.member.code && (+top.km || 0) > 0);
+    var day = t ? t.d : chToday();
+    var PAD = 92, W = STORY_W, H = STORY_H;
+
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+
+    return Promise.all([fontsReady, sLoad(photo)]).then(function(r){
+      var img = r[1];
+      /* 배경 */
+      ctx.fillStyle = "#08090B"; ctx.fillRect(0, 0, W, H);
+      var glow = ctx.createRadialGradient(W * 0.88, 30, 0, W * 0.88, 30, 980);
+      glow.addColorStop(0, "rgba(201,255,77,.19)");
+      glow.addColorStop(.5, "rgba(201,255,77,.05)");
+      glow.addColorStop(1, "rgba(201,255,77,0)");
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+      var bot = ctx.createLinearGradient(0, H * 0.72, 0, H);
+      bot.addColorStop(0, "rgba(255,255,255,0)");
+      bot.addColorStop(1, "rgba(255,255,255,.02)");
+      ctx.fillStyle = bot; ctx.fillRect(0, H * 0.72, W, H * 0.28);
+
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      /* 상단 */
+      ctx.fillStyle = "#F3F5F7"; ctx.font = sFont(38, 800);
+      sSpaced(ctx, "KLYGYM", PAD, 148, 9);
+      ctx.fillStyle = "#C9FF4D"; ctx.font = sFont(24, 700);
+      ctx.fillText("12월 챌린지", PAD, 196);
+      ctx.textAlign = "right"; ctx.fillStyle = "#868D98"; ctx.font = sFont(25, 700);
+      ctx.fillText(storyDate(day), W - PAD, 148);
+      ctx.textAlign = "left";
+
+      /* 사진 또는 진행 링 */
+      var y0 = 246, phH = 690;
+      if(img){
+        ctx.save();
+        sRound(ctx, PAD, y0, W - PAD * 2, phH, 34); ctx.clip();
+        var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        var sc = Math.max((W - PAD * 2) / iw, phH / ih);
+        var dw = iw * sc, dh = ih * sc;
+        ctx.drawImage(img, PAD + (W - PAD * 2 - dw) / 2, y0 + (phH - dh) / 2, dw, dh);
+        var og = ctx.createLinearGradient(0, y0 + phH * 0.5, 0, y0 + phH);
+        og.addColorStop(0, "rgba(8,9,11,0)");
+        og.addColorStop(1, "rgba(8,9,11,.82)");
+        ctx.fillStyle = og; ctx.fillRect(PAD, y0 + phH * 0.5, W - PAD * 2, phH * 0.5);
+        ctx.restore();
+      } else {
+        var cxc = W / 2, cyc = y0 + phH / 2, R0 = 236;
+        ctx.lineWidth = 26; ctx.lineCap = "round";
+        ctx.strokeStyle = "rgba(255,255,255,.07)";
+        ctx.beginPath(); ctx.arc(cxc, cyc, R0, 0, Math.PI * 2); ctx.stroke();
+        if(n > 0){
+          ctx.strokeStyle = "#C9FF4D";
+          ctx.beginPath(); ctx.arc(cxc, cyc, R0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, n / goal)); ctx.stroke();
+        }
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#F3F5F7"; ctx.font = sFont(128, 800);
+        ctx.fillText(String(n), cxc, cyc + 26);
+        ctx.fillStyle = "#8B929E"; ctx.font = sFont(32, 700);
+        ctx.fillText("/ " + goal + "회", cxc, cyc + 90);
+        ctx.textAlign = "left";
+      }
+
+      /* 이름 · 거리 */
+      var ty = y0 + phH + 78;
+      if(rank1){
+        ctx.font = sFont(27, 800);
+        var bw = ctx.measureText("오늘 1위").width + 54;
+        ctx.fillStyle = "#C9FF4D"; sRound(ctx, PAD, ty - 44, bw, 54, 27); ctx.fill();
+        ctx.fillStyle = "#0B0D08"; ctx.fillText("오늘 1위", PAD + 27, ty - 6);
+        ty += 92;
+      }
+      ctx.fillStyle = "#F3F5F7"; ctx.font = sFont(54, 700);
+      ctx.fillText(name, PAD, ty);
+      var nw = ctx.measureText(name).width;
+      ctx.fillStyle = "#8B929E"; ctx.font = sFont(36, 600);
+      ctx.fillText(" 님", PAD + nw, ty);
+
+      var numBase = ty + 196;
+      if(km > 0){
+        ctx.fillStyle = "#C9FF4D"; ctx.font = sFont(178, 800);
+        var num = fmtKm(km);
+        ctx.fillText(num, PAD, numBase);
+        var numW = ctx.measureText(num).width;
+        ctx.fillStyle = "#8B929E"; ctx.font = sFont(54, 700);
+        ctx.fillText("km", PAD + numW + 14, numBase);
+      } else {
+        ctx.fillStyle = "#C9FF4D"; ctx.font = sFont(178, 800);
+        ctx.fillText(String(n), PAD, numBase);
+        var kw = ctx.measureText(String(n)).width;
+        ctx.fillStyle = "#8B929E"; ctx.font = sFont(54, 700);
+        ctx.fillText("/ " + goal + "회", PAD + kw + 16, numBase);
+      }
+
+      var subY = numBase + 66;
+      ctx.fillStyle = "#A9B0BA"; ctx.font = sFont(31, 600);
+      ctx.fillText(km > 0
+        ? ("오늘 " + fmtKm(km) + "km · 12월 출석 " + n + "회 / " + goal)
+        : ("12월 출석 " + n + "회 / " + goal + " · 오늘은 회복"), PAD, subY, W - PAD * 2);
+
+      /* 스탬프 점 */
+      var sy = subY + 92, R = 24;
+      var gap = (W - PAD * 2 - R * 2 * goal) / Math.max(1, goal - 1);
+      for(var i = 0; i < goal; i++){
+        var sx = PAD + R + i * (R * 2 + gap);
+        ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2);
+        if(i < n){ ctx.fillStyle = "#C9FF4D"; ctx.fill(); }
+        else { ctx.fillStyle = "rgba(255,255,255,.05)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.stroke(); }
+      }
+
+      /* 하단 */
+      ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,.10)";
+      ctx.beginPath(); ctx.moveTo(PAD, 1652); ctx.lineTo(W - PAD, 1652); ctx.stroke();
+      ctx.fillStyle = "#8B929E"; ctx.font = sFont(27, 600);
+      ctx.fillText("12회 완주 시 PT 1회 추가 또는 재등록 5만 원 할인", PAD, 1716, W - PAD * 2);
+      ctx.fillStyle = "#C9FF4D"; ctx.font = sFont(30, 800);
+      ctx.fillText("KLYGYM", PAD, 1806);
+      ctx.fillStyle = "#6B7280"; ctx.font = sFont(27, 600);
+      ctx.fillText("@klygym", PAD + 132, 1806);
+      ctx.textAlign = "right";
+      ctx.fillText("등촌·증미역 1:1 PT", W - PAD, 1806);
+      ctx.textAlign = "left";
+
+      return cv;
+    });
+  }
+  function storyOpen(){
+    toast("스토리 카드를 만들고 있어요…");
+    buildStory().then(function(cv){
+      storyCanvas = cv;
+      var url = cv.toDataURL("image/png");
+      document.getElementById("story-img").src = url;
+      var a = document.getElementById("story-dl");
+      a.href = url;
+      a.setAttribute("download", "klygym-" + chToday() + "-story.png");
+      storySheet.classList.add("on");
+      storyScrim.classList.add("on");
+      storySheet.setAttribute("aria-hidden", "false");
+      document.body.classList.add("bgm-open");
+    }).catch(function(){ toast("카드를 만들지 못했어요"); });
+  }
+  function storyClose(){
+    storySheet.classList.remove("on");
+    storyScrim.classList.remove("on");
+    storySheet.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("bgm-open");
+  }
+  document.getElementById("ch-story").addEventListener("click", storyOpen);
+  document.getElementById("story-x").addEventListener("click", storyClose);
+  storyScrim.addEventListener("click", storyClose);
+  document.addEventListener("keydown", function(e){
+    if(e.key !== "Escape") return;
+    if(chkSheet.classList.contains("on")) chkClose();
+    if(storySheet.classList.contains("on")) storyClose();
+  });
+  document.getElementById("story-share").addEventListener("click", function(){
+    if(!storyCanvas) return;
+    var a = document.getElementById("story-dl");
+    storyCanvas.toBlob(function(blob){
+      if(!blob){ a.click(); return; }
+      var file;
+      try{ file = new File([blob], "klygym-story.png", { type: "image/png" }); }catch(e){ file = null; }
+      if(file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share){
+        navigator.share({ files: [file], text: "클라이짐 12월 챌린지" }).catch(function(){});
+      } else {
+        a.click();
+        toast("공유가 안 되는 환경이라 이미지로 저장했어요");
+      }
+    }, "image/png");
+  });
+
   /* init */
   if(!Array.isArray(state.photos)) state.photos = [];
   if(bgmOnly){
@@ -1745,13 +2456,20 @@
       if(navT) navT.style.display = "none";
     }
     if(sb){ pullState(); } else { setSync(null); }
+    chPull();
     setInterval(function(){
       if(document.hidden || !sb) return;
       if(!memberMode && (isEditingField() || lb.classList.contains("on"))) return;
       pullState();
     }, 10000);
-    document.addEventListener("visibilitychange", function(){ if(!document.hidden && sb) pullState(); });
-    window.addEventListener("focus", function(){ if(sb) pullState(); });
+    /* 12월 챌린지 랭킹은 15초마다 새로 받아옵니다 */
+    setInterval(function(){
+      if(document.hidden) return;
+      if(chkSheet.classList.contains("on") || storySheet.classList.contains("on")) return;
+      chPull();
+    }, 15000);
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden){ if(sb) pullState(); chPull(); } });
+    window.addEventListener("focus", function(){ if(sb) pullState(); chPull(); });
   }
 
   /* PWA: 홈 화면에 추가 후 오프라인에서도 열리도록 (network-first) */
