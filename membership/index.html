@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="클라이짐 회원권">
+<meta name="description" content="클라이짐 개인운동 회원권 관리 — 기간·휴회·재연장·출석 보상 쿠폰">
+<title>클라이짐 · 개인운동 회원권</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23C9FF4D'/><text x='16' y='23' font-size='19' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%230B0D08'>K</text></svg>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#08090B; --surface:#13151A; --surface-2:#1A1D23;
+    --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.13);
+    --text:#F3F5F7; --muted:#8B929E; --muted-2:#6B7280;
+    --accent:#C9FF4D; --accent-2:#A8E62F;
+    --accent-dim:rgba(201,255,77,.12); --accent-line:rgba(201,255,77,.32);
+    --warn:#FFB020; --warn-dim:rgba(255,176,32,.13); --warn-line:rgba(255,176,32,.34);
+    --info:#79C4FF; --info-dim:rgba(121,196,255,.12); --info-line:rgba(121,196,255,.3);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{background:var(--bg)}
+  body{
+    background:radial-gradient(120% 60% at 50% -10%, rgba(201,255,77,.09) 0%, rgba(201,255,77,0) 55%), var(--bg);
+    color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px; line-height:1.5; letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+  input,select,textarea{font:inherit;color:inherit}
+  b,strong{font-weight:700}
+  .shell{width:100%;max-width:430px;margin:0 auto;padding:0 16px 34px;position:relative;min-height:100dvh}
+  @media (min-width:560px){
+    .shell{border-left:1px solid var(--line);border-right:1px solid var(--line);background:rgba(255,255,255,.008)}
+  }
+
+  /* ---------- top ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 2px 12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .logo{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(150deg,var(--accent),var(--accent-2));
+    color:#0A0C07;font-weight:800;font-size:16px;letter-spacing:-.04em;
+    display:grid;place-items:center;box-shadow:0 6px 18px rgba(201,255,77,.18);
+  }
+  .brand-txt{display:flex;flex-direction:column;line-height:1.15}
+  .brand-txt b{font-size:15px;letter-spacing:-.02em}
+  .brand-txt small{font-size:9px;letter-spacing:.14em;color:var(--muted-2);font-weight:600;margin-top:3px}
+  .who{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.02);white-space:nowrap}
+
+  .seg{display:flex;gap:4px;padding:4px;margin:0 0 13px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px}
+  .seg-btn{flex:1;height:40px;border-radius:11px;font-size:12.5px;font-weight:700;letter-spacing:-.02em;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;transition:.18s}
+  .seg-btn svg{width:14px;height:14px}
+  .seg-btn.on{background:var(--accent);color:#0B0D08;box-shadow:0 4px 16px rgba(201,255,77,.18)}
+
+  .page{display:none}
+  .page.on{display:block;animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+  .picker{display:flex;align-items:center;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none;padding:1px 0}
+  .picker::-webkit-scrollbar{display:none}
+  .plabel{font-size:9.5px;color:var(--muted-2);font-weight:800;letter-spacing:.04em;flex:0 0 auto;margin-right:2px}
+  .chip{flex:0 0 auto;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font-size:11.5px;font-weight:700;transition:.16s}
+  .chip.on{border-color:var(--accent-line);background:var(--accent-dim);color:var(--accent)}
+
+  /* ---------- cards ---------- */
+  .card{background:linear-gradient(180deg,#16181E 0%,#111318 100%);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:11px;position:relative;overflow:hidden}
+  .card-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .card-title{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+  .card-title svg{width:14px;height:14px;color:var(--accent)}
+  .card-sub{font-size:10.5px;color:var(--muted-2);font-weight:700;white-space:nowrap}
+
+  .hero{
+    padding:18px;
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(201,255,77,.15) 0%, rgba(201,255,77,0) 52%),
+      linear-gradient(180deg,#1A1D22 0%,#121419 100%);
+    border:1px solid var(--line-2);
+  }
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .hero-txt{min-width:0}
+  .eyebrow{font-size:9.5px;letter-spacing:.18em;color:var(--muted-2);font-weight:800;margin:0 0 5px}
+  .hero h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.2}
+  .hero h1 span{font-weight:600;font-size:14px;color:#C6CBD3;letter-spacing:-.02em}
+  .hero-sub{margin:6px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:-.01em}
+  .ring{position:relative;width:74px;height:74px;flex:0 0 auto;margin-top:2px}
+  .ring svg{display:block;transform:rotate(-90deg)}
+  .ring .track{stroke:rgba(255,255,255,.09)}
+  .ring .bar{stroke:var(--accent);transition:stroke-dashoffset .5s ease}
+  .ring-in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .ring-in b{font-size:13.5px;font-weight:800;letter-spacing:-.03em;display:flex;flex-direction:column;align-items:center;line-height:1}
+  .ring-in small{font-size:8.5px;color:var(--muted);font-weight:600;letter-spacing:0;margin-top:4px}
+
+  .badge-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;letter-spacing:-.01em;padding:4px 8px;border-radius:7px;white-space:nowrap}
+  .badge.ok{color:var(--accent);background:var(--accent-dim);border:1px solid var(--accent-line)}
+  .badge.warn{color:var(--warn);background:var(--warn-dim);border:1px solid var(--warn-line)}
+  .badge.info{color:var(--info);background:var(--info-dim);border:1px solid var(--info-line)}
+  .badge.bad{color:#FF8A8A;background:rgba(255,120,120,.12);border:1px solid rgba(255,120,120,.3)}
+  .badge.ghost{color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+
+  .progress{margin-top:14px}
+  .bar{height:7px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .5s ease}
+  .progress-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:10px;color:var(--muted-2);font-weight:700}
+  .progress-head b{font-size:11.5px;color:#E7EAEE;font-weight:800}
+  .hero-note{margin:11px 0 0;font-size:11.5px;color:var(--muted)}
+  .hero-note b{color:var(--accent);font-weight:800}
+
+  /* holds */
+  .hold-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+  .hold-row:first-child{padding-top:0}
+  .hold-row:last-child{border-bottom:0;padding-bottom:0}
+  .hold-row.off{opacity:.55}
+  .hold-main{min-width:0}
+  .hold-main b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+  .hold-main span{display:block;font-size:10.5px;color:var(--muted-2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .calc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px dashed var(--line-2);font-size:10.5px;color:var(--muted)}
+  .calc-row b{font-size:11.5px;color:#E7EAEE;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .calc-row .plus{color:var(--accent);font-weight:800}
+  .hint{font-size:10.5px;color:var(--muted-2);margin:8px 0 0;line-height:1.55}
+  .empty{font-size:11.5px;color:var(--muted-2);text-align:center;padding:12px 0}
+
+  /* attendance */
+  .attend-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .attend-count{display:flex;align-items:baseline;gap:5px}
+  .attend-count b{font-size:29px;font-weight:800;letter-spacing:-.04em;line-height:1}
+  .attend-count span{font-size:11px;color:var(--muted);font-weight:600}
+  .attend-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .streak{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:var(--accent);background:var(--accent-dim);border:1px solid var(--accent-line);border-radius:6px;padding:3px 7px}
+  .week-count{font-size:10px;color:var(--muted-2);font-weight:700}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+  .wd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 5px;border-radius:10px;background:rgba(255,255,255,.025);border:1px solid transparent}
+  .wd span{font-size:9px;color:var(--muted-2);font-weight:700}
+  .wd i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.13)}
+  .wd em{font-style:normal;font-size:8px;color:var(--muted-2);font-weight:600}
+  .wd.on{background:var(--accent-dim);border-color:var(--accent-line)}
+  .wd.on i{background:var(--accent);box-shadow:0 0 8px rgba(201,255,77,.6)}
+  .wd.on span,.wd.on em{color:var(--accent)}
+  .wd.today{border-color:rgba(255,255,255,.2)}
+  .stamps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+  .stamp{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:9.5px;font-weight:700;color:var(--muted-2);position:relative}
+  .stamp.on{background:linear-gradient(160deg,var(--accent),var(--accent-2));border-color:transparent;color:#0B0D08;box-shadow:0 3px 10px rgba(201,255,77,.16)}
+  .stamp.mile::after{content:'';position:absolute;right:3px;top:3px;width:4px;height:4px;border-radius:50%;background:var(--warn)}
+  .stamp.on.mile::after{background:rgba(0,0,0,.4)}
+  .rule-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+  .rule-chips span{font-size:9.5px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+
+  .btn-primary{
+    width:100%;height:48px;border-radius:14px;
+    background:linear-gradient(150deg,var(--accent),var(--accent-2));color:#0B0D08;
+    font-weight:800;font-size:13.5px;letter-spacing:-.02em;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    box-shadow:0 8px 22px rgba(201,255,77,.18);margin-top:14px;
+  }
+  .btn-primary:active{transform:scale(.995)}
+  .btn-primary.done{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-line);box-shadow:none}
+  .btn-soft{height:42px;padding:0 14px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);font-size:12px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .btn-soft:active{border-color:var(--accent-line);color:var(--accent)}
+  .btn-soft.wide{width:100%;margin-top:9px}
+  .btn-soft.danger{color:#FF9C9C}
+
+  /* coupons */
+  .tabs{display:flex;gap:5px;margin-bottom:11px}
+  .tab{flex:1;height:34px;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.03);border:1px solid var(--line)}
+  .tab.on{background:rgba(255,255,255,.08);color:var(--text);border-color:var(--line-2)}
+  .coupon{display:flex;align-items:center;gap:10px;padding:10px;border-radius:13px;background:rgba(255,255,255,.025);border:1px solid var(--line);margin-bottom:7px}
+  .coupon:last-child{margin-bottom:0}
+  .cp-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;background:var(--accent-dim);color:var(--accent);border:1px solid rgba(201,255,77,.18);font-size:9.5px;font-weight:800;letter-spacing:-.03em;text-align:center;line-height:1.1}
+  .cp-ico.mute{background:rgba(255,255,255,.04);color:var(--muted-2);border-color:var(--line)}
+  .cp-main{flex:1;min-width:0}
+  .cp-main b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cp-main span{display:block;font-size:10px;color:var(--muted-2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cp-btn{flex:0 0 auto;height:32px;padding:0 11px;border-radius:9px;font-size:11px;font-weight:800;background:var(--accent-dim);border:1px solid var(--accent-line);color:var(--accent);white-space:nowrap}
+  .cp-btn.off{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--muted)}
+
+  /* renewal */
+  .months{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .month-btn{height:40px;border-radius:10px;font-size:12px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.03);border:1px solid var(--line)}
+  .month-btn.on{background:var(--accent-dim);border-color:var(--accent-line);color:var(--accent)}
+  .renew-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);padding:9px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+  .renew-line:last-child{border-bottom:0}
+  .renew-line b{color:#E7EAEE;font-weight:800}
+  .renew-line b em{font-style:normal;color:var(--muted-2);font-weight:600;font-size:10px;margin-left:4px}
+  .benefit{display:flex;align-items:center;gap:9px;padding:9px 0;font-size:11.5px;color:#D5DAE1;border-bottom:1px solid rgba(255,255,255,.055);text-align:left;width:100%}
+  .benefit:last-child{border-bottom:0}
+  .benefit small{margin-left:auto;color:var(--accent);font-weight:700;font-size:10px}
+  .check{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;flex:0 0 auto;background:rgba(255,255,255,.02)}
+  .check.on{background:var(--accent);border-color:var(--accent);color:#0B0D08}
+  .check svg{width:11px;height:11px;opacity:0}
+  .check.on svg{opacity:1}
+  .pending{padding:13px;border-radius:13px;background:var(--warn-dim);border:1px solid var(--warn-line)}
+  .pending b{display:block;font-size:12.5px;font-weight:800;color:var(--warn)}
+  .pending p{margin:5px 0 0;font-size:11.5px;color:#E7DCC4;line-height:1.55}
+
+  .foot-note{text-align:center;font-size:10px;color:var(--muted-2);line-height:1.7;padding:6px 0 2px}
+  .foot-note b{color:var(--muted);font-weight:700}
+
+  /* ---------- trainer ---------- */
+  .t-head{padding:2px 2px 14px}
+  .t-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.035em}
+  .t-head p{margin:5px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:-.01em}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:13px}
+  .stat{padding:11px 8px;border-radius:13px;background:linear-gradient(180deg,#16181E,#111318);border:1px solid var(--line);text-align:center}
+  .stat b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .stat span{display:block;font-size:9px;color:var(--muted-2);font-weight:700;margin-top:4px}
+  .stat.warn b{color:var(--warn)}
+  .stat.info b{color:var(--info)}
+  .filter-row{display:flex;gap:5px;margin-bottom:9px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .filter-row::-webkit-scrollbar{display:none}
+  .fchip{flex:0 0 auto;height:29px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font-size:11px;font-weight:700}
+  .fchip.on{background:rgba(255,255,255,.09);border-color:var(--line-2);color:var(--text)}
+  .search-wrap{margin-bottom:11px}
+  .member-list{display:flex;flex-direction:column;gap:8px;margin-bottom:13px}
+  .member-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:13px 14px;border-radius:16px;background:linear-gradient(180deg,#16181E,#111318);border:1px solid var(--line);transition:.15s}
+  .member-row:active{border-color:var(--accent-line);background:#1A1D24}
+  .avatar{width:38px;height:38px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;font-size:14px;font-weight:800;color:#0B0D08;background:linear-gradient(150deg,var(--accent),var(--accent-2))}
+  .avatar.warn{background:linear-gradient(150deg,#FFD27A,#FFB020)}
+  .avatar.info{background:linear-gradient(150deg,#B9E0FF,#79C4FF)}
+  .avatar.bad{background:linear-gradient(150deg,#D9DEE5,#9AA3AE)}
+  .mr-main{flex:1;min-width:0}
+  .mr-main b{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .mr-main span{display:block;font-size:10.5px;color:var(--muted-2);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mr-right{flex:0 0 auto;text-align:right}
+  .mr-right b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+  .mr-right b.warn{color:var(--warn)}
+  .mr-right b.info{color:var(--info)}
+  .mr-right b.bad{color:#FF8A8A}
+  .mr-right span{display:block;font-size:9.5px;color:var(--muted-2);margin-top:3px}
+
+  .add-member{width:100%;height:46px;border-radius:14px;border:1px dashed rgba(255,255,255,.16);color:var(--muted);font-size:12px;font-weight:700;background:rgba(255,255,255,.015);margin-bottom:13px;display:flex;align-items:center;justify-content:center;gap:5px}
+  .add-member:active{border-color:var(--accent-line);color:var(--accent)}
+  .settings-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+  .settings-row:last-child{border-bottom:0;padding-bottom:0}
+  .settings-row p{margin:0;font-size:12px;font-weight:700}
+  .settings-row small{display:block;font-size:10px;color:var(--muted-2);font-weight:600;margin-top:2px}
+  .switch{width:44px;height:26px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line);position:relative;flex:0 0 auto;transition:.2s}
+  .switch::after{content:'';position:absolute;left:3px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+  .switch.on{background:var(--accent)}
+  .switch.on::after{left:21px;background:#0B0D08}
+
+  /* ---------- sheet ---------- */
+  .sheet-wrap{position:fixed;inset:0;z-index:80;display:none}
+  .sheet-wrap.on{display:block}
+  .backdrop{position:absolute;inset:0;background:rgba(3,4,5,.7);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .sheet{
+    position:absolute;left:50%;bottom:0;width:100%;max-width:430px;height:92dvh;
+    transform:translateX(-50%);background:#0D0F13;
+    border:1px solid var(--line-2);border-bottom:0;border-radius:24px 24px 0 0;
+    display:flex;flex-direction:column;animation:up .26s cubic-bezier(.2,.9,.2,1);
+    box-shadow:0 -20px 60px rgba(0,0,0,.7);
+  }
+  @keyframes up{from{transform:translate(-50%,40px);opacity:.5}to{transform:translate(-50%,0);opacity:1}}
+  .sheet-hd{display:flex;align-items:center;gap:9px;padding:15px 16px 12px;border-bottom:1px solid var(--line)}
+  .sh-title{min-width:0}
+  .sh-title h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:7px}
+  .sh-title p{margin:3px 0 0;font-size:10.5px;color:var(--muted-2);font-weight:600}
+  .sheet-hd .btn-soft{height:32px;padding:0 11px;font-size:11px;border-radius:9px}
+  .close-btn{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto;margin-left:auto;color:var(--muted);font-size:15px;line-height:1}
+  .sheet-body{flex:1;overflow:auto;padding:14px 16px calc(28px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .sec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 9px}
+  .sec:first-child{margin-top:0}
+  .sec h4{margin:0;font-size:12px;font-weight:800;letter-spacing:-.01em;color:#E7EAEE}
+  .sec span{font-size:10px;color:var(--muted-2);font-weight:700}
+  .field{margin-bottom:9px}
+  .field:last-child{margin-bottom:0}
+  .label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:5px;letter-spacing:.01em}
+  .input{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13px;color:var(--text);outline:none;transition:.15s;letter-spacing:-.01em}
+  .input:focus{border-color:var(--accent-line);background:#1E222A}
+  .input::placeholder{color:#5C636E}
+  input[type=date]{min-height:42px;appearance:none;-webkit-appearance:none}
+  input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8);opacity:.65;cursor:pointer}
+  select.input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8B929E 50%),linear-gradient(135deg,#8B929E 50%,transparent 50%);background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;background-size:5px 5px;background-repeat:no-repeat}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .add-box{margin-top:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+  .add-box .input{background:#15181D}
+  .del{width:28px;height:28px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;color:var(--muted-2);background:rgba(255,255,255,.03);border:1px solid transparent}
+  .del:active{color:#FF8A8A;border-color:rgba(255,120,120,.3);background:rgba(255,120,120,.08)}
+  .del svg{width:12px;height:12px}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:120;
+    display:flex;align-items:center;gap:8px;background:rgba(28,32,38,.97);
+    border:1px solid rgba(201,255,77,.3);color:#EDF2E0;font-size:12px;font-weight:700;letter-spacing:-.02em;
+    padding:11px 15px;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);
+    opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;max-width:calc(100vw - 40px);
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);flex:0 0 auto}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">K</div>
+      <div class="brand-txt"><b>클라이짐</b><small>MEMBERSHIP</small></div>
+    </div>
+    <div class="who" id="whoChip">개인운동 회원권</div>
+  </header>
+
+  <nav class="seg" role="tablist" aria-label="화면 전환">
+    <button class="seg-btn on" role="tab" aria-selected="true" data-act="view" data-view="member">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>
+      회원 화면
+    </button>
+    <button class="seg-btn" role="tab" aria-selected="false" data-act="view" data-view="trainer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      트레이너 관리
+    </button>
+  </nav>
+
+  <main class="page on" id="page-member">
+    <div class="picker" id="memberChips"></div>
+    <div id="mHero"></div>
+    <div id="mHold"></div>
+    <div id="mAttend"></div>
+    <div id="mCoupon"></div>
+    <div id="mRenew"></div>
+    <p class="foot-note">
+      <b>예시 화면</b>입니다. 실제 회원 정보가 아니며, 수정한 내용은 이 브라우저에만 저장됩니다.<br>
+      클라이짐 · 강서구 공항대로55길 47 대륙빌딩 5층 · 증미역 도보 5분
+    </p>
+  </main>
+
+  <main class="page" id="page-trainer">
+    <div class="t-head">
+      <h2>트레이너 관리</h2>
+      <p id="tSummary"></p>
+    </div>
+    <div class="stat-grid" id="tStats"></div>
+    <div class="filter-row" id="tFilters"></div>
+    <div class="search-wrap"><input class="input" id="tSearch" placeholder="회원 이름으로 찾기" autocomplete="off"></div>
+    <div class="member-list" id="tList"></div>
+    <button class="add-member" data-act="add-member">+ 새 회원 등록</button>
+    <div class="card" id="tSettings"></div>
+    <p class="foot-note">
+      회원권 예시 화면입니다. 수정한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.
+    </p>
+  </main>
+</div>
+
+<div class="sheet-wrap" id="sheet">
+  <div class="backdrop" data-act="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="회원 관리">
+    <div class="sheet-hd" id="sheetHd"></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i></i><span id="toastText"></span></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   기본 유틸
+   ========================================================= */
+const STORE_KEY = 'klygym_membership_v1';
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const pad = n => String(n).padStart(2, '0');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won = n => (Math.round(+n || 0)).toLocaleString('ko-KR');
+const uid = () => 'c' + Math.random().toString(36).slice(2, 9);
+
+function todayISO(){
+  const d = new Date();
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+function D(iso){
+  const p = String(iso || '').split('-').map(Number);
+  return new Date(Date.UTC(p[0], (p[1] || 1) - 1, p[2] || 1));
+}
+function ymd(dt){ return dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate()); }
+function addDays(iso, n){ const t = D(iso); t.setUTCDate(t.getUTCDate() + n); return ymd(t); }
+function addMonths(iso, n){
+  const t = D(iso), day = t.getUTCDate();
+  t.setUTCDate(1); t.setUTCMonth(t.getUTCMonth() + n);
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+  t.setUTCDate(Math.min(day, last));
+  return ymd(t);
+}
+function diff(a, b){ return Math.round((D(b) - D(a)) / 86400000); }
+function fmtD(iso){ return iso ? String(iso).replace(/-/g, '.') : '-'; }
+function fmtS(iso){ return iso ? String(iso).slice(5).replace('-', '.') : '-'; }
+const DOW = ['일','월','화','수','목','금','토'];
+const dow = iso => DOW[D(iso).getUTCDay()];
+function monthKey(iso){ return String(iso).slice(0, 7); }
+function weekStart(iso){ const d = D(iso); return addDays(iso, -((d.getUTCDay() + 6) % 7)); }
+
+/* =========================================================
+   쿠폰 정의 / 보상 규칙
+   ========================================================= */
+const COUPON = {
+  ext3:   { label:'회원권 3일 연장권',      tag:'3일',   kind:'extend',   days:3,  desc:'사용하면 회원권 종료일이 3일 늘어납니다' },
+  ext7:   { label:'회원권 7일 연장권',      tag:'7일',   kind:'extend',   days:7,  desc:'사용하면 회원권 종료일이 7일 늘어납니다' },
+  invite: { label:'지인 1일 무료 초대권',   tag:'지인',  kind:'pass',     desc:'지인 1명을 개인운동 1일 무료로 초대' },
+  disc:   { label:'재연장 1만 원 할인권',   tag:'1만',   kind:'discount', amount:10000, desc:'재연장 결제에서 1만 원 할인' },
+  inbody: { label:'인바디·체형 체크 1회권', tag:'인바디', kind:'checkup',  desc:'트레이너와 1:1 인바디·체형 측정 1회' }
+};
+const RULES = [
+  { id:'w3',  scope:'week',  at:3,  coupon:'invite', label:'주 3회 달성' },
+  { id:'m8',  scope:'month', at:8,  coupon:'inbody', label:'월 8회 달성' },
+  { id:'m12', scope:'month', at:12, coupon:'ext3',   label:'월 12회 달성' },
+  { id:'m16', scope:'month', at:16, coupon:'ext7',   label:'월 16회 달성' }
+];
+
+/* =========================================================
+   상태
+   ========================================================= */
+let S, view = 'member', activeId = null, couponTab = '보관', sheetId = null, renewMonths = 3, resetArm = 0;
+const UI = {}; // 회원별 재연장 UI 상태 {months, disc}
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw){
+      const d = JSON.parse(raw);
+      if (d && Array.isArray(d.members) && d.members.length) return normalize(d);
+    }
+  }catch(e){ /* 손상된 저장값은 새로 만든다 */ }
+  const fresh = seed();
+  persist(fresh);
+  return fresh;
+}
+function normalize(d){
+  d.settings = d.settings || {};
+  if (typeof d.settings.autoIssue !== 'boolean') d.settings.autoIssue = true;
+  d.members.forEach(m => {
+    m.holds = m.holds || []; m.attendance = m.attendance || [];
+    m.coupons = m.coupons || []; m.renewals = m.renewals || []; m.rewards = m.rewards || {};
+    if (!m.weeklyGoal) m.weeklyGoal = 3;
+    if (!m.monthGoal) m.monthGoal = 12;
+    if (!m.monthly) m.monthly = 250000;
+  });
+  return d;
+}
+function persist(d){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(d || S)); }catch(e){}
+}
+
+/* ---------- 샘플 데이터 ---------- */
+function seed(){
+  const t = todayISO();
+  const day = n => addDays(t, n);
+
+  const m1 = {
+    id:'M-1001', name:'정하윤', phone:'010-2745-****',
+    plan:'12개월 개인운동 회원권', monthly:250000,
+    startDate: day(-170), endDate: day(195),
+    weeklyGoal:3, monthGoal:12,
+    holds:[], renewals:[], memo:'',
+    attendance:[ /* 3회/주 패턴, 최근 30일 13회 */
+      day(-28), day(-26), day(-24),
+      day(-21), day(-19), day(-17),
+      day(-14), day(-12), day(-10),
+      day(-7),  day(-5),  day(-3), day(-1)
+    ],
+    coupons:[
+      { id:uid(), type:'ext3',   status:'보관', issuedAt: day(-5), source:'월 12회 달성' },
+      { id:uid(), type:'invite', status:'보관', issuedAt: day(-7), source:'주 3회 달성' },
+      { id:uid(), type:'inbody', status:'사용', issuedAt: day(-20), usedAt: day(-14), source:'월 8회 달성' }
+    ],
+    rewards:{}
+  };
+  m1.rewards['m:' + monthKey(t) + ':m8']  = day(-14);
+  m1.rewards['m:' + monthKey(t) + ':m12'] = day(-5);
+  m1.rewards['w:' + weekStart(t) + ':w3'] = day(-7);
+
+  const m2 = {
+    id:'M-1002', name:'이도현', phone:'010-8831-****',
+    plan:'3개월 개인운동 회원권', monthly:280000,
+    startDate: addMonths(day(7), -3), endDate: day(7),
+    weeklyGoal:3, monthGoal:12,
+    holds:[], renewals:[], memo:'재연장 상담 예정',
+    attendance:[
+      day(-27), day(-25), day(-20), day(-18), day(-13),
+      day(-11), day(-9), day(-6), day(-4)
+    ],
+    coupons:[
+      { id:uid(), type:'disc',   status:'보관', issuedAt: day(-9),  source:'11월 재연장 완료' },
+      { id:uid(), type:'ext3',   status:'보관', issuedAt: day(-11), source:'월 12회 달성' }
+    ],
+    rewards:{}
+  };
+  m2.rewards['m:' + monthKey(t) + ':m8'] = day(-9);
+
+  const m3 = {
+    id:'M-1003', name:'김서연', phone:'010-5012-****',
+    plan:'6개월 개인운동 회원권', monthly:240000,
+    startDate: day(-120), endDate: day(61),
+    weeklyGoal:3, monthGoal:12,
+    holds:[ { id:uid(), start: day(-3), days: 10, memo:'출장' } ],
+    renewals:[], memo:'',
+    attendance:[
+      day(-26), day(-24), day(-22), day(-19), day(-17),
+      day(-15), day(-12), day(-10), day(-8)
+    ],
+    coupons:[
+      { id:uid(), type:'ext7',   status:'보관', issuedAt: day(-16), source:'월 16회 달성' },
+      { id:uid(), type:'invite', status:'사용', issuedAt: day(-22), usedAt: day(-9), source:'주 3회 달성' }
+    ],
+    rewards:{}
+  };
+  m3.rewards['m:' + monthKey(t) + ':m8'] = day(-10);
+
+  return { version:1, settings:{ autoIssue:true }, members:[m1, m2, m3] };
+}
+
+/* =========================================================
+   계산
+   ========================================================= */
+function activeMember(){
+  let m = S.members.find(x => x.id === activeId);
+  if (!m) { m = S.members[0]; activeId = m ? m.id : null; }
+  return m;
+}
+function calc(m){
+  const t = todayISO();
+  const holds = (m.holds || []).filter(h => !h.folded);
+  const holdDays = holds.reduce((s, h) => s + (+h.days || 0), 0);
+  const extDays = (m.coupons || []).filter(c =>
+    COUPON[c.type] && COUPON[c.type].kind === 'extend' && c.status === '사용' && !c.folded
+  ).reduce((s, c) => s + COUPON[c.type].days, 0);
+
+  const end = addDays(m.endDate, holdDays + extDays);
+  const start = m.startDate || end;
+  const total = Math.max(1, diff(start, end) + 1);
+  const elapsed = Math.min(total, Math.max(0, diff(start, t) + 1));
+  const remain = diff(t, end);
+  const holdNow = holds.find(h => {
+    const e = addDays(h.start, (+h.days || 1) - 1);
+    return t >= h.start && t <= e;
+  }) || null;
+  return {
+    start, end, total, elapsed, remain, holdDays, extDays, holds, holdNow,
+    pct: Math.max(0, Math.min(100, Math.round(elapsed / total * 100)))
+  };
+}
+function ddayLabel(remain){
+  if (remain > 0) return 'D-' + remain;
+  if (remain === 0) return 'D-DAY';
+  return 'D+' + (-remain);
+}
+function statusOf(m){
+  const c = calc(m);
+  if (c.remain < 0) return { key:'expired', label:'기간 만료', cls:'bad' };
+  if (c.holdNow)     return { key:'hold',    label:'휴회 중',   cls:'info' };
+  if (c.remain <= 7) return { key:'soon',    label:'종료 임박', cls:'warn' };
+  return { key:'active', label:'이용 중', cls:'ok' };
+}
+function attendance(m){ return (m.attendance || []).slice().sort(); }
+function window30(m){ const t = todayISO(); return attendance(m).filter(d => d >= addDays(t, -29) && d <= t); }
+function weekCount(m, ws){
+  const s = ws || weekStart(todayISO()), e = addDays(s, 6);
+  return attendance(m).filter(d => d >= s && d <= e).length;
+}
+function weekStreak(m){
+  const goal = m.weeklyGoal || 3;
+  let ws = weekStart(todayISO());
+  let streak = 0;
+  if (weekCount(m, ws) < goal) ws = addDays(ws, -7);
+  while (streak < 53 && weekCount(m, ws) >= goal){
+    streak++; ws = addDays(ws, -7);
+  }
+  return streak;
+}
+function holdStatus(h){
+  const t = todayISO(), e = addDays(h.start, (+h.days || 1) - 1);
+  if (h.folded) return { label:'반영 완료', cls:'ghost' };
+  if (t < h.start) return { label:'예정', cls:'ghost' };
+  if (t > e) return { label:'휴회 종료', cls:'ghost' };
+  return { label:'휴회 중', cls:'info' };
+}
+
+/* =========================================================
+   변경 동작
+   ========================================================= */
+function checkin(m){
+  const t = todayISO();
+  const arr = m.attendance || (m.attendance = []);
+  const i = arr.indexOf(t);
+  if (i >= 0){
+    arr.splice(i, 1);
+    persist(); render(); toast('오늘 출석을 취소했습니다');
+    return;
+  }
+  arr.push(t);
+  const got = maybeIssue(m, t);
+  persist(); render();
+  if (got.length){
+    const g = got[0];
+    toast('🎉 ' + g.rule.label + ' · ' + COUPON[g.coupon.type].label + ' 발급');
+  } else {
+    toast('오늘 출석 완료 · 최근 30일 ' + window30(m).length + '회');
+  }
+}
+function maybeIssue(m, date){
+  if (!S.settings.autoIssue) return [];
+  const out = [];
+  const ws = weekStart(date), ym = monthKey(date);
+  const wc = weekCount({ attendance: m.attendance }, ws);
+  const mc = window30(m).length;
+  m.rewards = m.rewards || {};
+  RULES.forEach(r => {
+    const key = r.scope === 'week' ? ('w:' + ws + ':' + r.id) : ('m:' + ym + ':' + r.id);
+    if (m.rewards[key]) return;
+    const met = r.scope === 'week' ? wc >= r.at : mc >= r.at;
+    if (!met) return;
+    const c = { id: uid(), type: r.coupon, status:'보관', issuedAt: date, source: r.label };
+    m.coupons.push(c);
+    m.rewards[key] = date;
+    out.push({ rule: r, coupon: c });
+  });
+  return out;
+}
+function couponById(m, id){ return (m.coupons || []).find(c => c.id === id); }
+function useCoupon(m, id){
+  const c = couponById(m, id);
+  if (!c || c.status === '사용') return;
+  c.status = '사용'; c.usedAt = todayISO();
+  persist(); render();
+  const meta = COUPON[c.type];
+  if (meta.kind === 'extend'){
+    toast('사용 완료 · 종료일이 ' + meta.days + '일 늘어났습니다 (' + fmtD(calc(m).end) + ')');
+  } else if (meta.kind === 'discount'){
+    toast('1만 원 할인권을 사용 처리했습니다');
+  } else {
+    toast(meta.label + ' 사용 완료');
+  }
+}
+function undoCoupon(m, id){
+  const c = couponById(m, id);
+  if (!c || c.status !== '사용' || c.folded) return;
+  c.status = '보관'; delete c.usedAt;
+  persist(); render(); toast('쿠폰을 보관함으로 되돌렸습니다');
+}
+function issueCoupon(m, type, source){
+  const c = { id: uid(), type, status:'보관', issuedAt: todayISO(), source: source || '트레이너 발급' };
+  m.coupons.push(c);
+  return c;
+}
+function submitRenewal(m){
+  const ui = UI[m.id] || (UI[m.id] = { months: 3, disc: false });
+  const c = calc(m);
+  const disc = m.coupons.find(x => x.type === 'disc' && x.status === '보관');
+  const req = {
+    id: uid(), months: ui.months, requestedAt: todayISO(), status:'신청',
+    discId: (ui.disc && disc) ? disc.id : null,
+    before: c.end, after: addMonths(c.end, ui.months)
+  };
+  m.renewals.push(req);
+  persist(); render();
+  toast(ui.months + '개월 재연장 신청 완료 · 트레이너 확인 대기');
+}
+function confirmRenewal(m, req){
+  const c = calc(m);
+  if (req.discId){
+    const dc = couponById(m, req.discId);
+    if (dc && dc.status === '보관'){ dc.status = '사용'; dc.usedAt = todayISO(); }
+  }
+  const base = addMonths(c.end, req.months);
+  m.endDate = base;
+  m.holds.forEach(h => { if (!h.folded) h.folded = true; });
+  m.coupons.forEach(x => {
+    if (COUPON[x.type] && COUPON[x.type].kind === 'extend' && x.status === '사용') x.folded = true;
+  });
+  const discount = req.discId ? 10000 : 0;
+  const rec = {
+    months: req.months, requestedAt: req.requestedAt || todayISO(), status:'완료',
+    completedAt: todayISO(), amount: Math.max(0, (m.monthly || 0) * req.months - discount), discount
+  };
+  const existing = req.id ? m.renewals.find(r => r.id === req.id) : null;
+  if (existing) Object.assign(existing, rec);
+  else m.renewals.push(Object.assign({ id: uid() }, rec));
+  // 재연장 완료 혜택: 다음 재연장용 1만 원 할인권
+  issueCoupon(m, 'disc', '재연장 완료 혜택');
+  persist(); render();
+  toast(req.months + '개월 재연장 확정 · 새 종료일 ' + fmtD(base));
+}
+function rejectRenewal(m, req){
+  req.status = '거절';
+  persist(); render(); toast('재연장 신청을 거절 처리했습니다');
+}
+
+/* =========================================================
+   렌더링 · 회원 화면
+   ========================================================= */
+function render(){
+  renderSeg();
+  renderMember();
+  renderTrainer();
+  if (sheetId) renderSheet(false);
+}
+function renderSeg(){
+  $$('.seg-btn').forEach(b => {
+    const on = b.dataset.view === view;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $('#page-member').classList.toggle('on', view === 'member');
+  $('#page-trainer').classList.toggle('on', view === 'trainer');
+  $('#whoChip').textContent = view === 'member' ? '개인운동 회원권' : ('회원 ' + S.members.length + '명');
+}
+function renderMember(){
+  const m = activeMember();
+  if (!m){ $('#mHero').innerHTML = '<div class="card"><p class="empty">등록된 회원이 없습니다.</p></div>'; return; }
+
+  $('#memberChips').innerHTML =
+    '<span class="plabel">예시 회원</span>' +
+    S.members.map(x =>
+      '<button class="chip' + (x.id === m.id ? ' on' : '') + '" data-act="pick" data-id="' + x.id + '">' +
+      esc(x.name) + '</button>').join('');
+
+  $('#mHero').innerHTML   = heroHTML(m);
+  $('#mHold').innerHTML   = holdHTML(m);
+  $('#mAttend').innerHTML = attendHTML(m);
+  $('#mCoupon').innerHTML = couponHTML(m);
+  $('#mRenew').innerHTML  = renewHTML(m);
+}
+
+function heroHTML(m){
+  const c = calc(m), st = statusOf(m);
+  const C = 2 * Math.PI * 31.5;
+  const off = C * (1 - c.pct / 100);
+  const mc = window30(m).length;
+  return '' +
+  '<section class="card hero" aria-label="회원권 현황">' +
+    '<div class="hero-top">' +
+      '<div class="hero-txt">' +
+        '<p class="eyebrow">MY MEMBERSHIP</p>' +
+        '<h1>' + esc(m.name) + ' <span>회원님</span></h1>' +
+        '<p class="hero-sub">' + esc(m.plan) + '</p>' +
+      '</div>' +
+      '<div class="ring">' +
+        '<svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">' +
+          '<circle class="track" cx="37" cy="37" r="31.5" fill="none" stroke-width="5.5"></circle>' +
+          '<circle class="bar" cx="37" cy="37" r="31.5" fill="none" stroke-width="5.5" stroke-linecap="round" ' +
+            'stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"></circle>' +
+        '</svg>' +
+        '<div class="ring-in"><b>' + ddayLabel(c.remain) + '<small>남은 기간</small></b></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="badge-row">' +
+      '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+      (c.holdDays ? '<span class="badge info">휴회 ' + c.holdDays + '일 반영</span>' : '') +
+      (c.extDays ? '<span class="badge ok">연장권 ' + c.extDays + '일 적용</span>' : '') +
+      '<span class="badge ghost">최근 30일 출석 ' + mc + '회</span>' +
+    '</div>' +
+    '<div class="progress">' +
+      '<div class="bar"><i style="width:' + c.pct + '%"></i></div>' +
+      '<div class="progress-head"><span>' + fmtD(m.startDate) + ' 시작</span>' +
+        '<b>' + c.pct + '%</b><span>' + fmtD(c.end) + ' 종료</span></div>' +
+    '</div>' +
+    '<p class="hero-note">남은 <b>' + Math.max(c.remain, 0) + '일</b> · 전체 ' + c.total + '일' +
+      (c.holdNow ? ' · ' + fmtS(addDays(c.holdNow.start, c.holdNow.days - 1)) + '까지 휴회' : '') + '</p>' +
+  '</section>';
+}
+
+function holdHTML(m){
+  const c = calc(m);
+  const holds = (m.holds || []).slice().sort((a, b) => String(b.start).localeCompare(String(a.start)));
+  const rows = holds.length
+    ? holds.map(h => {
+        const end = addDays(h.start, (+h.days || 1) - 1);
+        const st = holdStatus(h);
+        return '<div class="hold-row' + (h.folded ? ' off' : '') + '">' +
+          '<div class="hold-main"><b>' + fmtD(h.start) + ' ~ ' + fmtD(end) + '</b>' +
+            '<span>' + h.days + '일' + (h.memo ? ' · ' + esc(h.memo) : '') + (h.folded ? ' · 종료일에 반영됨' : '') + '</span></div>' +
+          '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+        '</div>';
+      }).join('')
+    : '<p class="empty">등록된 휴회가 없습니다</p>';
+
+  const calcRow = c.holdDays
+    ? '<div class="calc-row"><span>휴회 ' + c.holdDays + '일 자동 반영</span>' +
+        '<b>' + fmtD(m.endDate) + ' <span class="plus">→</span> ' + fmtD(c.end) + '</b></div>'
+    : '<div class="calc-row"><span>휴회 등록 시 종료일이 그만큼 늘어납니다</span><b>' + fmtD(c.end) + '</b></div>';
+
+  return '<section class="card" aria-label="휴회 관리">' +
+    '<div class="card-hd">' +
+      '<div class="card-title">' + ico('hold') + '휴회 관리</div>' +
+      '<div class="card-sub">총 ' + c.holdDays + '일</div>' +
+    '</div>' + rows + calcRow +
+    '<p class="hint">휴회 일수만큼 회원권 종료일이 자동으로 늘어납니다. 휴회 등록·수정은 트레이너 관리에서 할 수 있어요.</p>' +
+  '</section>';
+}
+
+function attendHTML(m){
+  const t = todayISO();
+  const set = new Set(attendance(m));
+  const ws = weekStart(t), wdates = Array.from({ length: 7 }, (_, i) => addDays(ws, i));
+  const mc = window30(m).length;
+  const wc = weekCount(m);
+  const goalM = m.monthGoal || 12, goalW = m.weeklyGoal || 3;
+  const streak = weekStreak(m);
+  const checked = set.has(t);
+
+  const week = wdates.map(d =>
+    '<div class="wd' + (set.has(d) ? ' on' : '') + (d === t ? ' today' : '') + '">' +
+      '<span>' + dow(d) + '</span><i></i><em>' + Number(d.slice(8, 10)) + '</em>' +
+    '</div>').join('');
+
+  const stamps = Array.from({ length: 16 }, (_, i) => {
+    const n = i + 1, on = n <= mc;
+    const mile = [8, 12, 16].indexOf(n) >= 0;
+    return '<div class="stamp' + (on ? ' on' : '') + (mile ? ' mile' : '') + '">' + (on ? '✓' : n) + '</div>';
+  }).join('');
+
+  const streakTxt = streak > 0 ? streak + '주 연속 달성' : '연속 달성 준비';
+  return '<section class="card" aria-label="개인운동 출석">' +
+    '<div class="card-hd">' +
+      '<div class="card-title">' + ico('check') + '개인운동 출석</div>' +
+      '<div class="card-sub">최근 30일 · 목표 ' + goalM + '회</div>' +
+    '</div>' +
+    '<div class="attend-top">' +
+      '<div class="attend-count"><b>' + mc + '</b><span>회 / ' + goalM + '회</span></div>' +
+      '<div class="attend-side">' +
+        '<span class="streak">' + streakTxt + '</span>' +
+        '<span class="week-count">이번 주 ' + wc + '/' + goalW + '회</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="week">' + week + '</div>' +
+    '<div class="stamps">' + stamps + '</div>' +
+    '<div class="rule-chips">' +
+      '<span>주3회 초대권</span><span>8회 인바디</span>' +
+      '<span>12회 3일연장</span><span>16회 7일연장</span>' +
+    '</div>' +
+    '<button class="btn-primary' + (checked ? ' done' : '') + '" data-act="checkin">' +
+      (checked ? '오늘 출석 완료 · 취소' : '오늘 출석하기') + '</button>' +
+  '</section>';
+}
+
+function couponHTML(m){
+  const list = (m.coupons || []).slice().sort((a, b) => String(b.issuedAt).localeCompare(String(a.issuedAt)));
+  const keep = list.filter(c => c.status === '보관');
+  const used = list.filter(c => c.status === '사용');
+  const show = couponTab === '보관' ? keep : used;
+
+  const rows = show.length ? show.map(c => {
+    const meta = COUPON[c.type] || { label:'쿠폰', tag:'쿠폰', kind:'etc' };
+    const isDisc = meta.kind === 'discount';
+    const act = c.status === '보관'
+      ? (isDisc
+          ? '<button class="cp-btn" data-act="coupon-to-renew" data-id="' + c.id + '">재연장에 적용</button>'
+          : '<button class="cp-btn" data-act="coupon-use" data-id="' + c.id + '">사용</button>')
+      : (c.folded
+          ? '<span class="badge ghost">반영됨</span>'
+          : '<button class="cp-btn off" data-act="coupon-undo" data-id="' + c.id + '">되돌리기</button>');
+    const meta2 = c.status === '사용'
+      ? (meta.kind === 'extend' ? '사용 ' + fmtD(c.usedAt) + ' · 종료일 +' + meta.days + '일'
+                                : '사용 ' + fmtD(c.usedAt))
+      : (esc(c.source || '발급') + ' · ' + fmtD(c.issuedAt));
+    return '<div class="coupon">' +
+      '<div class="cp-ico' + (c.status === '사용' ? ' mute' : '') + '">' + esc(meta.tag) + '</div>' +
+      '<div class="cp-main"><b>' + esc(meta.label) + '</b><span>' + meta2 + '</span></div>' +
+      act +
+    '</div>';
+  }).join('') : '<p class="empty">' + (couponTab === '보관' ? '보관 중인 쿠폰이 없습니다' : '사용한 쿠폰이 없습니다') + '</p>';
+
+  return '<section class="card" aria-label="쿠폰 보관함">' +
+    '<div class="card-hd">' +
+      '<div class="card-title">' + ico('ticket') + '쿠폰 보관함</div>' +
+      '<div class="card-sub">보관 ' + keep.length + '장</div>' +
+    '</div>' +
+    '<div class="tabs">' +
+      '<button class="tab' + (couponTab === '보관' ? ' on' : '') + '" data-act="coupon-tab" data-tab="보관">보관 ' + keep.length + '</button>' +
+      '<button class="tab' + (couponTab === '사용' ? ' on' : '') + '" data-act="coupon-tab" data-tab="사용">사용 ' + used.length + '</button>' +
+    '</div>' + rows +
+    '<p class="hint">출석 목표를 달성하면 쿠폰이 자동으로 발급됩니다. 3일·7일 연장권은 사용 즉시 종료일에 반영돼요.</p>' +
+  '</section>';
+}
+
+function renewHTML(m){
+  const c = calc(m);
+  const ui = UI[m.id] || (UI[m.id] = { months: 3, disc: false });
+  const pending = (m.renewals || []).find(r => r.status === '신청');
+  const disc = m.coupons.find(x => x.type === 'disc' && x.status === '보관');
+
+  if (pending){
+    return '<section class="card" aria-label="재연장">' +
+      '<div class="card-hd"><div class="card-title">' + ico('refresh') + '재연장 &amp; 혜택</div>' +
+        '<div class="card-sub">신청 접수</div></div>' +
+      '<div class="pending">' +
+        '<b>' + pending.months + '개월 재연장 신청됨</b>' +
+        '<p>트레이너 확인을 기다리고 있어요. 확정되면 종료일이 ' + fmtD(addMonths(c.end, pending.months)) + '로 변경됩니다.' +
+          (pending.discId ? '<br>1만 원 할인권 1장이 함께 적용됩니다.' : '') + '</p>' +
+      '</div>' +
+      '<p class="hint">신청을 취소하려면 트레이너 관리에서 거절 처리할 수 있습니다.</p>' +
+    '</section>';
+  }
+
+  const months = ui.months;
+  const newEnd = addMonths(c.end, months);
+  const price = (m.monthly || 0) * months;
+  const discUse = ui.disc && !!disc;
+  const finalPrice = Math.max(0, price - (discUse ? 10000 : 0));
+
+  return '<section class="card" aria-label="재연장">' +
+    '<div class="card-hd">' +
+      '<div class="card-title">' + ico('refresh') + '재연장 &amp; 혜택</div>' +
+      '<div class="card-sub">' + ddayLabel(c.remain) + ' · 지금 재연장</div>' +
+    '</div>' +
+    '<div class="months">' +
+      [1, 3, 6, 12].map(n => '<button class="month-btn' + (n === months ? ' on' : '') +
+        '" data-act="renew-months" data-months="' + n + '">' + n + '개월</button>').join('') +
+    '</div>' +
+    '<div style="margin-top:11px">' +
+      '<div class="renew-line"><span>새 종료일</span><b>' + fmtD(newEnd) + '<em>+' + months + '개월</em></b></div>' +
+      '<div class="renew-line"><span>회원권 금액</span><b>' + won(price) + '원<em>예시</em></b></div>' +
+      (disc ? '<button class="benefit" data-act="renew-disc">' +
+          '<span class="check' + (discUse ? ' on' : '') + '">' + checkSvg() + '</span>' +
+          '<span>재연장 1만 원 할인권 적용</span>' + (discUse ? '<small>-10,000원</small>' : '') +
+        '</button>'
+        : '<div class="benefit"><span class="check"><svg viewBox="0 0 24 24"></svg></span>' +
+          '<span style="color:var(--muted-2)">할인권 없음 · 재연장 완료 시 1장 발급</span></div>') +
+      '<div class="benefit"><span class="check on">' + checkSvg() + '</span>' +
+        '<span>재연장 완료 시 다음 재연장용 1만 원 할인권 발급</span></div>' +
+      '<div class="renew-line"><span>예상 결제 금액</span><b>' + won(finalPrice) + '원</b></div>' +
+    '</div>' +
+    '<button class="btn-primary" data-act="renew-submit">' + months + '개월 재연장 신청</button>' +
+    '<p class="hint">신청 후 트레이너가 확인하면 기간이 확정됩니다. 3일·7일 연장권은 확정 후 쿠폰 보관함에서 사용할 수 있어요.</p>' +
+  '</section>';
+}
+
+function ico(kind){
+  const p = {
+    hold:'<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="8.5"/>',
+    check:'<path d="M20 6.5 9.5 17 4 11.5"/>',
+    ticket:'<path d="M3 9.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2.5 2.5 0 0 0 0 5 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2.5 2.5 0 0 0 0-5Z"/><path d="M14 8v8" stroke-dasharray="2 2.4"/>',
+    refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4.5V11h-6"/>'
+  }[kind] || '';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+}
+function checkSvg(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5"/></svg>'; }
+
+/* =========================================================
+   렌더링 · 트레이너
+   ========================================================= */
+let filterKey = 'all', searchQ = '';
+
+function renderTrainer(){
+  const list = S.members.map(m => ({ m, c: calc(m), st: statusOf(m) }));
+  const holdN = list.filter(x => x.c.holdNow).length;
+  const soonN = list.filter(x => x.st.key === 'soon').length;
+  const pendN = S.members.reduce((s, m) => s + (m.renewals || []).filter(r => r.status === '신청').length, 0);
+  $('#tSummary').textContent = '회원권 회원 ' + S.members.length + '명 · 휴회 ' + holdN + '명 · 종료 임박 ' + soonN + '명';
+  $('#tStats').innerHTML =
+    '<div class="stat"><b>' + S.members.length + '</b><span>전체</span></div>' +
+    '<div class="stat info"><b>' + holdN + '</b><span>휴회 중</span></div>' +
+    '<div class="stat warn"><b>' + soonN + '</b><span>종료 임박</span></div>' +
+    '<div class="stat"><b>' + pendN + '</b><span>재연장 신청</span></div>';
+
+  const filters = [
+    { k:'all', label:'전체' }, { k:'active', label:'이용 중' },
+    { k:'soon', label:'종료 임박' }, { k:'hold', label:'휴회 중' }, { k:'renew', label:'재연장 신청' }
+  ];
+  $('#tFilters').innerHTML = filters.map(f =>
+    '<button class="fchip' + (filterKey === f.k ? ' on' : '') + '" data-act="filter" data-key="' + f.k + '">' + f.label + '</button>').join('');
+
+  renderTrainerList();
+  renderSettings();
+}
+function renderTrainerList(){
+  const q = searchQ.trim();
+  let list = S.members.map(m => ({ m, c: calc(m), st: statusOf(m) }));
+  if (q) list = list.filter(x => x.m.name.indexOf(q) >= 0 || String(x.m.phone || '').indexOf(q) >= 0);
+  if (filterKey === 'renew') list = list.filter(x => (x.m.renewals || []).some(r => r.status === '신청'));
+  else if (filterKey !== 'all') list = list.filter(x => x.st.key === filterKey);
+
+  $('#tList').innerHTML = list.length ? list.map(({ m, c, st }) => {
+    const pend = (m.renewals || []).filter(r => r.status === '신청').length;
+    const keep = (m.coupons || []).filter(x => x.status === '보관').length;
+    return '<button class="member-row" data-act="open-sheet" data-id="' + m.id + '">' +
+      '<span class="avatar ' + st.cls + '">' + esc(m.name.slice(0, 1)) + '</span>' +
+      '<span class="mr-main">' +
+        '<b>' + esc(m.name) +
+          '<i class="badge ' + st.cls + '">' + st.label + '</i>' +
+          (pend ? '<i class="badge warn">재연장 신청</i>' : '') +
+        '</b>' +
+        '<span>' + esc(String(m.plan || '').replace('개인운동 ', '')) + ' · ' + fmtD(m.startDate) + ' ~ ' + fmtD(c.end) + '</span>' +
+      '</span>' +
+      '<span class="mr-right">' +
+        '<b class="' + st.cls + '">' + ddayLabel(c.remain) + '</b>' +
+        '<span>출석 ' + window30(m).length + ' · 쿠폰 ' + keep + '</span>' +
+      '</span>' +
+    '</button>';
+  }).join('') : '<div class="card"><p class="empty">조건에 맞는 회원이 없습니다</p></div>';
+}
+function renderSettings(){
+  $('#tSettings').innerHTML =
+    '<div class="card-hd"><div class="card-title">' + ico('check') + '출석 보상 설정</div>' +
+      '<div class="card-sub">자동 발급</div></div>' +
+    '<div class="settings-row">' +
+      '<p>목표 달성 시 쿠폰 자동 발급<small>주 3회, 월 8·12·16회 달성 시</small></p>' +
+      '<button class="switch' + (S.settings.autoIssue ? ' on' : '') + '" data-act="toggle-auto" role="switch" ' +
+        'aria-checked="' + (S.settings.autoIssue ? 'true' : 'false') + '" aria-label="자동 발급"></button>' +
+    '</div>' +
+    '<div class="settings-row">' +
+      '<p>샘플 데이터 초기화<small>수정한 내용을 지우고 예시 3명으로 되돌립니다</small></p>' +
+      '<button class="btn-soft' + (resetArm ? ' danger' : '') + '" data-act="reset">' +
+        (resetArm ? '한 번 더 누르면 초기화' : '초기화') + '</button>' +
+    '</div>';
+}
+
+/* =========================================================
+   시트 (트레이너 회원 관리)
+   ========================================================= */
+function openSheet(id){
+  sheetId = id;
+  const m = S.members.find(x => x.id === id);
+  if (!m) return;
+  renewMonths = 3;
+  $('#sheet').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  renderSheet(true);
+}
+function closeSheet(){
+  sheetId = null;
+  $('#sheet').classList.remove('on');
+  document.body.style.overflow = '';
+}
+function renderSheet(full){
+  const m = S.members.find(x => x.id === sheetId);
+  if (!m) return;
+  const body = $('#sheetBody');
+  const sc = body.scrollTop;
+
+  if (full){
+    $('#sheetHd').innerHTML =
+      '<div class="sh-title"><h3 id="shNameView">' + esc(m.name) +
+        '<span class="badge ' + statusOf(m).cls + '" id="shBadge">' + statusOf(m).label + '</span></h3>' +
+        '<p>' + esc(m.plan) + '</p></div>' +
+      '<button class="btn-soft" data-act="sheet-to-member" data-id="' + m.id + '">회원 화면</button>' +
+      '<button class="close-btn" data-act="close-sheet" aria-label="닫기">✕</button>';
+    body.innerHTML = sheetHTML(m);
+    bindSheet();
+    body.scrollTop = 0;
+  } else {
+    updateSheetHeader(m);
+    body.scrollTop = sc;
+  }
+  updateDerived();
+}
+function sheetHTML(m){
+  return '' +
+  '<div class="sec"><h4>회원 정보</h4><span>수정하면 바로 저장됩니다</span></div>' +
+  '<div class="field"><label class="label" for="shName">이름</label>' +
+    '<input class="input" id="shName" value="' + esc(m.name) + '" autocomplete="off"></div>' +
+  '<div class="grid-2">' +
+    '<div class="field"><label class="label" for="shPhone">연락처</label>' +
+      '<input class="input" id="shPhone" value="' + esc(m.phone || '') + '" inputmode="tel" autocomplete="off"></div>' +
+    '<div class="field"><label class="label" for="shMonthly">월 회원권 금액(원)</label>' +
+      '<input class="input" id="shMonthly" type="number" step="10000" min="0" value="' + (+m.monthly || 0) + '"></div>' +
+  '</div>' +
+  '<div class="field"><label class="label" for="shPlan">회원권 이름</label>' +
+    '<input class="input" id="shPlan" value="' + esc(m.plan || '') + '" autocomplete="off"></div>' +
+
+  '<div class="sec"><h4>회원권 기간</h4><span id="shDday"></span></div>' +
+  '<div class="grid-2">' +
+    '<div class="field"><label class="label" for="shStart">운동 시작일</label>' +
+      '<input class="input" type="date" id="shStart" value="' + esc(m.startDate) + '"></div>' +
+    '<div class="field"><label class="label" for="shEnd">종료일 (기본)</label>' +
+      '<input class="input" type="date" id="shEnd" value="' + esc(m.endDate) + '"></div>' +
+  '</div>' +
+  '<div class="calc-row"><span>휴회·연장 반영 실제 종료일</span><b id="shEffEnd">-</b></div>' +
+  '<p class="hint" id="shEffNote"></p>' +
+
+  '<div class="sec"><h4>휴회 관리</h4><span id="shHoldTotal"></span></div>' +
+  '<div id="shHoldList"></div>' +
+  '<div class="add-box">' +
+    '<div class="grid-2">' +
+      '<div class="field"><label class="label" for="shHoldStart">휴회 시작일</label>' +
+        '<input class="input" type="date" id="shHoldStart" value="' + esc(todayISO()) + '"></div>' +
+      '<div class="field"><label class="label" for="shHoldDays">휴회 일수</label>' +
+        '<input class="input" type="number" id="shHoldDays" min="1" max="365" value="7"></div>' +
+    '</div>' +
+    '<div class="field"><label class="label" for="shHoldMemo">사유 (선택)</label>' +
+      '<input class="input" id="shHoldMemo" placeholder="출장, 부상, 개인 사정" autocomplete="off"></div>' +
+    '<p class="hint" id="shHoldPreview"></p>' +
+    '<button class="btn-soft wide" data-act="t-add-hold">휴회 등록</button>' +
+  '</div>' +
+
+  '<div class="sec"><h4>출석</h4><span id="shAttend"></span></div>' +
+  '<div id="shAttendList"></div>' +
+  '<div class="add-box">' +
+    '<div class="grid-2">' +
+      '<div class="field"><label class="label" for="shAttendDate">출석 날짜 추가</label>' +
+        '<input class="input" type="date" id="shAttendDate" value="' + esc(todayISO()) + '"></div>' +
+      '<div class="field" style="display:flex;align-items:flex-end">' +
+        '<button class="btn-soft wide" style="margin-top:0" data-act="t-add-attend">출석 추가</button></div>' +
+    '</div>' +
+    '<p class="hint">최근 30일 기준으로 집계됩니다. 이미 있는 날짜는 중복되지 않습니다.</p>' +
+  '</div>' +
+
+  '<div class="sec"><h4>쿠폰</h4><span id="shCouponCount"></span></div>' +
+  '<div id="shCouponList"></div>' +
+  '<div class="add-box">' +
+    '<div class="field"><label class="label" for="shCouponType">쿠폰 발급</label>' +
+      '<select class="input" id="shCouponType">' +
+        Object.keys(COUPON).map(k => '<option value="' + k + '">' + COUPON[k].label + '</option>').join('') +
+      '</select></div>' +
+    '<button class="btn-soft wide" data-act="t-issue-coupon">발급하기</button>' +
+  '</div>' +
+
+  '<div class="sec"><h4>재연장</h4><span>신청 처리</span></div>' +
+  '<div id="shRenew"></div>';
+}
+
+function bindSheet(){
+  const m = S.members.find(x => x.id === sheetId);
+  if (!m) return;
+  const bind = (id, ev, fn) => { const el = $('#' + id); if (el) el.addEventListener(ev, fn); };
+
+  bind('shName', 'change', e => { m.name = e.target.value.trim() || m.name; persist(); updateSheetHeader(m); renderMember(); renderTrainerList(); });
+  bind('shPhone', 'change', e => { m.phone = e.target.value.trim(); persist(); });
+  bind('shPlan', 'change', e => { m.plan = e.target.value.trim() || m.plan; persist(); updateSheetHeader(m); renderMember(); renderTrainerList(); });
+  bind('shMonthly', 'change', e => { m.monthly = Math.max(0, +e.target.value || 0); persist(); renderMember(); });
+  bind('shStart', 'change', e => {
+    const v = e.target.value; if (!v) return;
+    m.startDate = v;
+    if (m.startDate > m.endDate) m.endDate = m.startDate;
+    $('#shEnd').value = m.endDate;
+    persist(); updateDerived(); renderMember(); renderTrainerList();
+    toast('시작일을 ' + fmtD(v) + '로 저장했습니다');
+  });
+  bind('shEnd', 'change', e => {
+    const v = e.target.value; if (!v) return;
+    m.endDate = v;
+    if (m.endDate < m.startDate){ m.startDate = m.endDate; $('#shStart').value = m.startDate; }
+    persist(); updateDerived(); renderMember(); renderTrainerList();
+    toast('종료일을 ' + fmtD(v) + '로 저장했습니다');
+  });
+  bind('shHoldStart', 'input', updateHoldPreview);
+  bind('shHoldDays', 'input', updateHoldPreview);
+  updateHoldPreview();
+}
+function updateSheetHeader(m){
+  const st = statusOf(m);
+  const n = $('#shNameView'), b = $('#shBadge');
+  if (n) n.childNodes[0].nodeValue = m.name;
+  if (b){ b.className = 'badge ' + st.cls; b.textContent = st.label; }
+  const p = $('.sh-title p'); if (p) p.textContent = m.plan || '';
+}
+
+/* 시트 안의 파생 값 갱신 */
+function updateDerived(){
+  const m = S.members.find(x => x.id === sheetId);
+  if (!m) return;
+  const c = calc(m);
+  const st = statusOf(m);
+  const dday = $('#shDday'); if (dday) dday.textContent = ddayLabel(c.remain) + ' · ' + st.label;
+  const eff = $('#shEffEnd'); if (eff) eff.textContent = fmtD(c.end);
+  const note = $('#shEffNote');
+  if (note) note.textContent = '기본 종료일 ' + fmtD(m.endDate) + ' + 휴회 ' + c.holdDays + '일 + 연장권 ' + c.extDays + '일';
+  const ht = $('#shHoldTotal'); if (ht) ht.textContent = '총 ' + c.holdDays + '일';
+  const at = $('#shAttend'); if (at) at.textContent = '최근 30일 ' + window30(m).length + '회';
+  const cc = $('#shCouponCount');
+  if (cc) cc.textContent = '보관 ' + m.coupons.filter(x => x.status === '보관').length + '장';
+  renderHoldList(m);
+  renderAttendList(m);
+  renderCouponList(m);
+  renderRenewBox(m);
+  updateHoldPreview();
+}
+function updateHoldPreview(){
+  const m = S.members.find(x => x.id === sheetId);
+  const box = $('#shHoldPreview');
+  if (!m || !box) return;
+  const start = $('#shHoldStart'), daysEl = $('#shHoldDays');
+  if (!start || !daysEl) return;
+  const days = Math.max(0, parseInt(daysEl.value, 10) || 0);
+  const c = calc(m);
+  if (!start.value || !days){ box.textContent = '휴회 일수를 입력하면 종료일 미리보기가 표시됩니다.'; return; }
+  const after = addDays(c.end, days);
+  box.textContent = '휴회 ' + days + '일 등록 시 실제 종료일 ' + fmtD(c.end) + ' → ' + fmtD(after) + ' (+' + days + '일)';
+}
+function renderHoldList(m){
+  const el = $('#shHoldList'); if (!el) return;
+  const rows = (m.holds || []).slice().sort((a, b) => String(b.start).localeCompare(String(a.start)));
+  el.innerHTML = rows.length ? rows.map(h => {
+    const end = addDays(h.start, (+h.days || 1) - 1);
+    const st = holdStatus(h);
+    return '<div class="hold-row' + (h.folded ? ' off' : '') + '">' +
+      '<div class="hold-main"><b>' + fmtD(h.start) + ' ~ ' + fmtD(end) + ' · ' + h.days + '일</b>' +
+        '<span>' + (h.memo ? esc(h.memo) + ' · ' : '') + st.label + '</span></div>' +
+      '<button class="del" data-act="t-del-hold" data-id="' + h.id + '" aria-label="휴회 삭제">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+      '</button></div>';
+  }).join('') : '<p class="empty">등록된 휴회가 없습니다</p>';
+}
+function renderAttendList(m){
+  const el = $('#shAttendList'); if (!el) return;
+  const days = attendance(m).slice().reverse().slice(0, 8);
+  el.innerHTML = days.length ? days.map(d =>
+    '<div class="hold-row"><div class="hold-main"><b>' + fmtD(d) + ' (' + dow(d) + ')</b>' +
+      '<span>' + (d === todayISO() ? '오늘' : (d >= addDays(todayISO(), -29) ? '최근 30일' : '30일 이전')) + '</span></div>' +
+      '<button class="del" data-act="t-del-attend" data-date="' + d + '" aria-label="출석 삭제">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+      '</button></div>').join('') : '<p class="empty">출석 기록이 없습니다</p>';
+}
+function renderCouponList(m){
+  const el = $('#shCouponList'); if (!el) return;
+  const list = (m.coupons || []).slice().sort((a, b) => String(b.issuedAt).localeCompare(String(a.issuedAt)));
+  el.innerHTML = list.length ? list.map(c => {
+    const meta = COUPON[c.type] || { label:'쿠폰', tag:'쿠폰' };
+    const btn = c.status === '보관'
+      ? '<button class="cp-btn" data-act="t-coupon-use" data-id="' + c.id + '">사용</button>'
+      : (c.folded ? '<span class="badge ghost">반영</span>'
+                  : '<button class="cp-btn off" data-act="t-coupon-undo" data-id="' + c.id + '">되돌리기</button>');
+    return '<div class="coupon">' +
+      '<div class="cp-ico' + (c.status === '사용' ? ' mute' : '') + '">' + esc(meta.tag) + '</div>' +
+      '<div class="cp-main"><b>' + esc(meta.label) + '</b><span>' +
+        (c.status === '사용' ? '사용 ' + fmtD(c.usedAt) : '보관 · ' + esc(c.source || '')) + '</span></div>' +
+      btn +
+      '<button class="del" data-act="t-coupon-del" data-id="' + c.id + '" aria-label="쿠폰 삭제">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+      '</button></div>';
+  }).join('') : '<p class="empty">발급된 쿠폰이 없습니다</p>';
+}
+function renderRenewBox(m){
+  const el = $('#shRenew'); if (!el) return;
+  const c = calc(m);
+  const pend = (m.renewals || []).filter(r => r.status === '신청');
+  const pendHTML = pend.map(r => {
+    const disc = r.discId ? couponById(m, r.discId) : null;
+    return '<div class="pending" style="margin-bottom:9px">' +
+      '<b>' + r.months + '개월 재연장 신청 접수</b>' +
+      '<p>' + fmtD(r.before) + ' → ' + fmtD(addMonths(r.before, r.months)) + ' · ' +
+        (disc ? '1만 원 할인권 적용' : '할인권 없음') + '</p>' +
+      '<div class="grid-2" style="margin-top:10px">' +
+        '<button class="btn-soft" data-act="t-renew-confirm" data-id="' + r.id + '">확정</button>' +
+        '<button class="btn-soft danger" data-act="t-renew-reject" data-id="' + r.id + '">거절</button>' +
+      '</div></div>';
+  }).join('');
+
+  el.innerHTML = pendHTML +
+    '<div class="months" style="margin-top:' + (pend.length ? '11px' : '0') + '">' +
+      [1, 3, 6, 12].map(n => '<button class="month-btn' + (n === renewMonths ? ' on' : '') +
+        '" data-act="t-renew-months" data-months="' + n + '">' + n + '개월</button>').join('') +
+    '</div>' +
+    '<div class="renew-line"><span>현재 실제 종료일</span><b>' + fmtD(c.end) + '</b></div>' +
+    '<div class="renew-line"><span>재연장 후 종료일</span><b>' + fmtD(addMonths(c.end, renewMonths)) + '</b></div>' +
+    '<button class="btn-soft wide" data-act="t-renew-direct">' + renewMonths + '개월 재연장 바로 확정</button>' +
+    (m.renewals.some(r => r.status === '완료')
+      ? '<p class="hint">최근 재연장 ' + fmtD(m.renewals.filter(r => r.status === '완료').pop().completedAt) + ' · 회원권 종료일이 확정된 이력은 기록으로 남습니다.</p>'
+      : '');
+}
+
+/* =========================================================
+   토스트
+   ========================================================= */
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  $('#toastText').textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2600);
+}
+
+/* =========================================================
+   이벤트
+   ========================================================= */
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  const m = activeMember();
+
+  if (act === 'view'){
+    view = el.dataset.view;
+    renderSeg();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (act === 'pick'){
+    activeId = el.dataset.id;
+    couponTab = '보관';
+    renderMember();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (act === 'checkin'){ if (m) checkin(m); return; }
+  if (act === 'coupon-tab'){ couponTab = el.dataset.tab; renderMember(); return; }
+  if (act === 'coupon-use'){ if (m) useCoupon(m, el.dataset.id); return; }
+  if (act === 'coupon-undo'){ if (m) undoCoupon(m, el.dataset.id); return; }
+  if (act === 'coupon-to-renew'){
+    const ui = UI[m.id] || (UI[m.id] = { months: 3, disc: false });
+    ui.disc = true;
+    renderMember();
+    const card = $('#mRenew');
+    if (card) card.scrollIntoView({ behavior:'smooth', block:'center' });
+    toast('재연장 카드에 할인권을 적용했습니다');
+    return;
+  }
+  if (act === 'renew-months'){
+    const ui = UI[m.id] || (UI[m.id] = { months: 3, disc: false });
+    ui.months = +el.dataset.months;
+    renderMember(); return;
+  }
+  if (act === 'renew-disc'){
+    const ui = UI[m.id] || (UI[m.id] = { months: 3, disc: false });
+    ui.disc = !ui.disc;
+    renderMember(); return;
+  }
+  if (act === 'renew-submit'){ if (m) submitRenewal(m); return; }
+
+  if (act === 'filter'){ filterKey = el.dataset.key; renderTrainer(); return; }
+  if (act === 'add-member'){
+    const t = todayISO();
+    const nm = {
+      id:'M-' + Math.floor(1000 + Math.random() * 9000), name:'새 회원', phone:'',
+      plan:'3개월 개인운동 회원권', monthly:250000, startDate:t, endDate:addMonths(t, 3),
+      weeklyGoal:3, monthGoal:12, holds:[], attendance:[], coupons:[], renewals:[], rewards:{}, memo:''
+    };
+    S.members.push(nm); persist(); render(); openSheet(nm.id);
+    toast('새 회원을 추가했습니다 · 이름을 입력해 주세요');
+    return;
+  }
+  if (act === 'open-sheet'){ openSheet(el.dataset.id); return; }
+  if (act === 'close-sheet'){ closeSheet(); return; }
+  if (act === 'sheet-to-member'){
+    view = 'member'; activeId = el.dataset.id;
+    closeSheet(); renderSeg(); renderMember();
+    window.scrollTo({ top:0, behavior:'smooth' });
+    return;
+  }
+  if (act === 'toggle-auto'){
+    S.settings.autoIssue = !S.settings.autoIssue;
+    persist(); renderSettings();
+    toast(S.settings.autoIssue ? '자동 발급을 켰습니다' : '자동 발급을 껐습니다');
+    return;
+  }
+  if (act === 'reset'){
+    if (!resetArm){
+      resetArm = 1; renderSettings();
+      setTimeout(() => { resetArm = 0; renderSettings(); }, 4000);
+      return;
+    }
+    resetArm = 0;
+    localStorage.removeItem(STORE_KEY);
+    S = seed(); persist();
+    activeId = S.members[0].id; couponTab = '보관';
+    render(); toast('샘플 데이터로 되돌렸습니다');
+    return;
+  }
+
+  /* --- 시트 안 동작 --- */
+  const sm = S.members.find(x => x.id === sheetId);
+  if (!sm) return;
+
+  if (act === 't-add-hold'){
+    const start = $('#shHoldStart').value, days = parseInt($('#shHoldDays').value, 10);
+    if (!start || !(days > 0)){ toast('휴회 시작일과 일수를 확인해 주세요'); return; }
+    sm.holds.push({ id: uid(), start, days, memo: ($('#shHoldMemo').value || '').trim() });
+    persist(); updateDerived(); renderMember(); renderTrainerList();
+    toast('휴회 ' + days + '일을 등록했습니다 · 종료일 ' + fmtD(calc(sm).end));
+    return;
+  }
+  if (act === 't-del-hold'){
+    sm.holds = sm.holds.filter(h => h.id !== el.dataset.id);
+    persist(); updateDerived(); renderMember(); renderTrainerList();
+    toast('휴회를 삭제했습니다');
+    return;
+  }
+  if (act === 't-add-attend'){
+    const d = $('#shAttendDate').value;
+    if (!d){ toast('날짜를 선택해 주세요'); return; }
+    if (sm.attendance.indexOf(d) >= 0){ toast('이미 등록된 날짜입니다'); return; }
+    sm.attendance.push(d);
+    const got = maybeIssue(sm, d);
+    persist(); updateDerived(); renderMember(); renderTrainerList();
+    toast(got.length ? ('출석 추가 · ' + got[0].rule.label + ' 쿠폰 자동 발급') : ('출석을 추가했습니다 · ' + fmtD(d)));
+    return;
+  }
+  if (act === 't-del-attend'){
+    sm.attendance = sm.attendance.filter(x => x !== el.dataset.date);
+    persist(); updateDerived(); renderMember(); renderTrainerList();
+    toast('출석 기록을 삭제했습니다');
+    return;
+  }
+  if (act === 't-issue-coupon'){
+    const type = $('#shCouponType').value;
+    issueCoupon(sm, type);
+    persist(); updateDerived(); renderMember();
+    toast(COUPON[type].label + '을(를) 발급했습니다');
+    return;
+  }
+  if (act === 't-coupon-use'){ persist(); useCouponInSheet(sm, el.dataset.id); return; }
+  if (act === 't-coupon-undo'){
+    const c = couponById(sm, el.dataset.id);
+    if (c && c.status === '사용' && !c.folded){ c.status = '보관'; delete c.usedAt; }
+    persist(); updateDerived(); renderMember(); renderTrainerList();
+    toast('쿠폰을 보관으로 되돌렸습니다');
+    return;
+  }
+  if (act === 't-coupon-del'){
+    sm.coupons = sm.coupons.filter(c => c.id !== el.dataset.id);
+    persist(); updateDerived(); renderMember(); renderTrainerList();
+    toast('쿠폰을 삭제했습니다');
+    return;
+  }
+  if (act === 't-renew-months'){ renewMonths = +el.dataset.months; renderRenewBox(sm); return; }
+  if (act === 't-renew-confirm'){
+    const req = sm.renewals.find(r => r.id === el.dataset.id);
+    if (req){ confirmRenewal(sm, req); updateDerived(); }
+    return;
+  }
+  if (act === 't-renew-reject'){
+    const req = sm.renewals.find(r => r.id === el.dataset.id);
+    if (req){ rejectRenewal(sm, req); updateDerived(); }
+    return;
+  }
+  if (act === 't-renew-direct'){
+    confirmRenewal(sm, { months: renewMonths, discId: null, requestedAt: todayISO(), id: null });
+    updateDerived();
+    return;
+  }
+});
+
+function useCouponInSheet(m, id){
+  const c = couponById(m, id);
+  if (!c || c.status === '사용') return;
+  c.status = '사용'; c.usedAt = todayISO();
+  persist(); updateDerived(); renderMember(); renderTrainerList();
+  const meta = COUPON[c.type];
+  toast(meta.kind === 'extend' ? ('사용 처리 · 종료일이 ' + meta.days + '일 늘어났습니다')
+                               : (meta.label + ' 사용 처리'));
+}
+
+document.addEventListener('change', function(e){
+  const id = e.target.id;
+  if (id === 'tSearch'){ searchQ = e.target.value; renderTrainerList(); }
+});
+document.addEventListener('input', function(e){
+  if (e.target.id === 'tSearch'){ searchQ = e.target.value; renderTrainerList(); }
+});
+
+/* =========================================================
+   시작
+   ========================================================= */
+S = load();
+activeId = S.members[0] ? S.members[0].id : null;
+S.members.forEach(m => { UI[m.id] = { months: 3, disc: false }; });
+render();
+
+/* 디버그용: 콘솔 오류 수집 (화면에는 보이지 않음) */
+window.__errs = [];
+window.addEventListener('error', function(ev){ window.__errs.push(String(ev.message)); });
+window.addEventListener('unhandledrejection', function(ev){ window.__errs.push('promise: ' + String(ev.reason)); });
+
+})();
+</script>
+</body>
+</html>
