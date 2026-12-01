@@ -547,6 +547,10 @@ function calc(m){
     pct: Math.max(0, Math.min(100, Math.round(elapsed / total * 100)))
   };
 }
+function renewBase(m){
+  const c = calc(m), t = todayISO();
+  return c.end < t ? t : c.end;
+}
 function ddayLabel(remain){
   if (remain > 0) return 'D-' + remain;
   if (remain === 0) return 'D-DAY';
@@ -657,7 +661,7 @@ function submitRenewal(m){
   const req = {
     id: uid(), months: ui.months, requestedAt: todayISO(), status:'신청',
     discId: (ui.disc && disc) ? disc.id : null,
-    before: c.end, after: addMonths(c.end, ui.months)
+    before: c.end, after: addMonths(renewBase(m), ui.months)
   };
   m.renewals.push(req);
   persist(); render();
@@ -669,7 +673,10 @@ function confirmRenewal(m, req){
     const dc = couponById(m, req.discId);
     if (dc && dc.status === '보관'){ dc.status = '사용'; dc.usedAt = todayISO(); dc.folded = true; }
   }
-  const base = addMonths(c.end, req.months);
+  const t = todayISO();
+  const from = renewBase(m);
+  const base = addMonths(from, req.months);
+  if (from !== c.end) m.startDate = t;
   m.endDate = base;
   m.holds.forEach(h => { if (!h.folded) h.folded = true; });
   m.coupons.forEach(x => {
@@ -893,7 +900,7 @@ function renewHTML(m){
         '<div class="card-sub">신청 접수</div></div>' +
       '<div class="pending">' +
         '<b>' + pending.months + '개월 재연장 신청됨</b>' +
-        '<p>트레이너 확인을 기다리고 있어요. 확정되면 종료일이 ' + fmtD(addMonths(c.end, pending.months)) + '로 변경됩니다.' +
+        '<p>트레이너 확인을 기다리고 있어요. 확정되면 종료일이 ' + fmtD(pending.after || addMonths(renewBase(m), pending.months)) + '로 변경됩니다.' +
           (pending.discId ? '<br>1만 원 할인권 1장이 함께 적용됩니다.' : '') + '</p>' +
       '</div>' +
       '<p class="hint">신청을 취소하려면 트레이너 관리에서 거절 처리할 수 있습니다.</p>' +
@@ -901,7 +908,7 @@ function renewHTML(m){
   }
 
   const months = ui.months;
-  const newEnd = addMonths(c.end, months);
+  const newEnd = addMonths(renewBase(m), months);
   const price = (m.monthly || 0) * months;
   const discUse = ui.disc && !!disc;
   const finalPrice = Math.max(0, price - (discUse ? 10000 : 0));
@@ -1239,7 +1246,7 @@ function renderRenewBox(m){
     const disc = r.discId ? couponById(m, r.discId) : null;
     return '<div class="pending" style="margin-bottom:9px">' +
       '<b>' + r.months + '개월 재연장 신청 접수</b>' +
-      '<p>' + fmtD(r.before) + ' → ' + fmtD(addMonths(r.before, r.months)) + ' · ' +
+      '<p>' + fmtD(r.before) + ' → ' + fmtD(r.after || addMonths(r.before, r.months)) + ' · ' +
         (disc ? '1만 원 할인권 적용' : '할인권 없음') + '</p>' +
       '<div class="grid-2" style="margin-top:10px">' +
         '<button class="btn-soft" data-act="t-renew-confirm" data-id="' + r.id + '">확정</button>' +
@@ -1253,7 +1260,7 @@ function renderRenewBox(m){
         '" data-act="t-renew-months" data-months="' + n + '">' + n + '개월</button>').join('') +
     '</div>' +
     '<div class="renew-line"><span>현재 실제 종료일</span><b>' + fmtD(c.end) + '</b></div>' +
-    '<div class="renew-line"><span>재연장 후 종료일</span><b>' + fmtD(addMonths(c.end, renewMonths)) + '</b></div>' +
+    '<div class="renew-line"><span>재연장 후 종료일</span><b>' + fmtD(addMonths(renewBase(m), renewMonths)) + '</b></div>' +
     '<button class="btn-soft wide" data-act="t-renew-direct">' + renewMonths + '개월 재연장 바로 확정</button>' +
     (m.renewals.some(r => r.status === '완료')
       ? '<p class="hint">최근 재연장 ' + fmtD(m.renewals.filter(r => r.status === '완료').pop().completedAt) + ' · 회원권 종료일이 확정된 이력은 기록으로 남습니다.</p>'
