@@ -437,7 +437,12 @@
   .bgm-h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.04em}
   .bgm-h1 span{display:block;margin-top:5px;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
   .bgm-lead{margin:9px 0 16px;font-size:11.5px;line-height:1.62;color:var(--muted)}
-  .bgm-share-row{text-align:right;margin:12px 0 0}
+  .bgm-share-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0}
+  .bgm-yt{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--accent-line);background:var(--accent-dim);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+  .bgm-yt svg{width:13px;height:13px;flex:0 0 auto}
+  .bgm-yt:active{background:rgba(201,255,77,.18)}
+  .bgm-yt-row{margin:10px 0 0;flex:0 0 auto}
+  .bgm-sheet .bgm-yt{height:33px;font-size:10.5px;padding:0 12px}
   .bgm-share{height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted-2);font-size:10.5px;font-weight:600;letter-spacing:-.01em}
   .bgm-share:active{color:var(--accent);border-color:var(--accent-line)}
   .bgm-count{font-size:10.5px;color:var(--muted-2);font-variant-numeric:tabular-nums}
@@ -815,17 +820,17 @@
     </header>
 
     <section class="card bgm-hero" aria-label="클라이짐 운동 BGM">
-      <p class="eyebrow">WORKOUT MIX · 2026</p>
-      <h1 class="bgm-h1">운동 BGM<span>17곡 · 36분 · 셔플로 이어서</span></h1>
-      <p class="bgm-lead">PT·개인운동 할 때 그대로 틀어두세요. 재생을 누르면 17곡이 순서대로 이어집니다.</p>
+      <p class="eyebrow">WORKOUT MIX · 2027</p>
+      <h1 class="bgm-h1">운동 BGM<span>14곡 · 35분 · 셔플로 이어서</span></h1>
+      <p class="bgm-lead">PT·개인운동 할 때 그대로 틀어두세요. 재생을 누르면 14곡이 순서대로 이어집니다.</p>
       <div data-player-slot="page"></div>
-      <p class="bgm-share-row"><button type="button" class="bgm-share" id="bgm-copy">링크 복사</button></p>
+      <p class="bgm-share-row"><a class="bgm-yt" href="https://youtu.be/5hZWl8sjnEs" target="_blank" rel="noopener noreferrer">유튜브에서 풀버전 듣기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a><button type="button" class="bgm-share" id="bgm-copy">링크 복사</button></p>
     </section>
 
     <section class="card" aria-label="트랙 목록">
       <div class="card-hd">
-        <div class="card-title">트랙 17곡</div>
-        <span class="bgm-count">36:00</span>
+        <div class="card-title">트랙 14곡</div>
+        <span class="bgm-count">35:24</span>
       </div>
       <div class="pl-list" data-list="page"></div>
     </section>
@@ -862,11 +867,12 @@
   <header class="bgm-hd">
     <div>
       <p class="bgm-eyebrow">KLAY GYM · WORKOUT MIX</p>
-      <h2 id="bgm-sheet-title">운동 BGM <span>17곡 · 36분</span></h2>
+      <h2 id="bgm-sheet-title">운동 BGM <span>14곡 · 35분</span></h2>
     </div>
     <button type="button" class="bgm-x" id="bgm-close" aria-label="플레이어 닫기">×</button>
   </header>
   <div data-player-slot="sheet"></div>
+  <p class="bgm-yt-row"><a class="bgm-yt" href="https://youtu.be/5hZWl8sjnEs" target="_blank" rel="noopener noreferrer">유튜브에서 풀버전 듣기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a></p>
   <div class="pl-list" data-list="sheet"></div>
 </section>
 
@@ -1612,26 +1618,24 @@
     toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 2200);
   }
 
-  /* ---------- 운동 BGM (17곡 로컬 MP3 · 탭 시 재생) ---------- */
+  /* ---------- 운동 BGM (14곡 로컬 MP3 · 탭 시 재생 · 2026-12 그루브 팩) ---------- */
   var TRACKS = [
-    { f:"01_snow-on-the-beat.mp3",    t:"Snow On the Beat",     bpm:123, s:"붐뱁 재즈힙합",      d:110 },
-    { f:"02_christmas-eve-drive.mp3", t:"크리스마스 이브 드라이브",  bpm:116, s:"시티팝 · 신스펑크",   d:160 },
-    { f:"03_cozy-like-this-a.mp3",    t:"Cozy Like This",       bpm:120, s:"네오소울 힙합",      d:120 },
-    { f:"04_december-on-the-low-a.mp3",t:"December On the Low", bpm:123, s:"재즈힙합 · 소울",     d:120 },
-    { f:"05_mirrorball-carol.mp3",    t:"미러볼 캐럴",            bpm:116, s:"누 디스코",          d:140 },
-    { f:"06_peppermint-avenue-a.mp3", t:"Peppermint Avenue",    bpm:124, s:"이스트코스트 재즈랩", d:120 },
-    { f:"07_jingle-house.mp3",        t:"징글 하우스",            bpm:122, s:"딥 하우스",          d:222 },
-    { f:"08_jingle-groove-a.mp3",     t:"Jingle Groove",        bpm:126, s:"댄스 바운스",        d:120 },
-    { f:"09_december-on-the-low-b.mp3",t:"December On the Low Ⅱ",bpm:123, s:"재즈힙합 · 소울",    d:120 },
-    { f:"10_midnight-bell.mp3",       t:"미드나잇 벨",            bpm:126, s:"트랩 소울",          d:152 },
-    { f:"11_white-afro.mp3",          t:"화이트 아프로",          bpm:128, s:"아프로 하우스",      d:176 },
-    { f:"12_cozy-like-this-b.mp3",    t:"Cozy Like This Ⅱ",     bpm:120, s:"네오소울 힙합",      d:120 },
-    { f:"13_peppermint-avenue-b.mp3", t:"Peppermint Avenue Ⅱ",  bpm:124, s:"이스트코스트 재즈랩", d:120 },
-    { f:"14_jingle-groove-b.mp3",     t:"Jingle Groove Ⅱ",      bpm:126, s:"댄스 바운스",        d:120 },
-    { f:"15_snow-on-the-beat-b.mp3",  t:"Snow On the Beat Ⅱ",   bpm:123, s:"붐뱁 재즈힙합",      d:120 },
-    { f:"16_cafe-bounce.mp3",         t:"Cafe Bounce",          bpm:100, s:"카페 재즈힙합(연주)",  d:60 },
-    { f:"17_cafe-bounce-ii.mp3",      t:"Cafe Bounce Ⅱ",       bpm:100, s:"카페 재즈힙합(연주)",  d:60 }
+    { f:"01-midnight-sprint.mp3",       t:"Midnight Sprint",        bpm:122, s:"붐뱁 힙합 · 러닝",   d:175 },
+    { f:"02-concrete-oasis.mp3",        t:"Concrete Oasis",         bpm:98,  s:"붐뱁 재즈힙합",       d:179 },
+    { f:"03-heavy-weather.mp3",         t:"Heavy Weather",          bpm:104, s:"붐뱁 R&B · 그루브",   d:114 },
+    { f:"04-redline-december.mp3",      t:"Redline December",       bpm:128, s:"붐뱁 힙합 · 업템포",  d:182 },
+    { f:"05-neon-tree.mp3",             t:"Neon Tree",              bpm:103, s:"붐뱁 팝랩",           d:150 },
+    { f:"06-cold-engine-warm-heart.mp3",t:"Cold Engine Warm Heart", bpm:122, s:"붐뱁 R&B 힙합",       d:182 },
+    { f:"07-ice-on-the-window.mp3",     t:"Ice on the Window",      bpm:105, s:"네오소울 붐뱁",       d:160 },
+    { f:"08-city-on-repeat.mp3",        t:"City on Repeat",         bpm:118, s:"붐뱁 힙합",           d:120 },
+    { f:"09-first-snow-falling.mp3",    t:"First Snow Falling",     bpm:103, s:"붐뱁 팝랩",           d:147 },
+    { f:"10-two-lanes-home.mp3",        t:"Two Lanes Home",         bpm:130, s:"붐뱁 힙합 · 업템포",  d:117 },
+    { f:"11-winter-coat.mp3",           t:"Winter Coat",            bpm:102, s:"붐뱁 R&B",            d:150 },
+    { f:"12-brown-leather-gloves.mp3",  t:"Brown Leather Gloves",   bpm:102, s:"붐뱁 R&B",            d:147 },
+    { f:"13-late-night-stroll.mp3",     t:"Late Night Stroll",      bpm:101, s:"네오소울 붐뱁",       d:149 },
+    { f:"14-warm-latte.mp3",            t:"Warm Latte",             bpm:100, s:"붐뱁 재즈힙합",       d:151 }
   ];
+  var BGM_YT = "https://youtu.be/5hZWl8sjnEs";
   var BGM_DIR = "bgm/";
   var bgmQ = false;
   try{ bgmQ = /[?&]bgm=1(&|$)/.test(location.search); }catch(e){}
@@ -1649,7 +1653,7 @@
 
   function playerHTML(kind){
     var cover = kind === "page"
-      ? '<div class="pl-cover" aria-hidden="true"><span class="cv-top">KLAY GYM</span><span class="cv-mid">WORKOUT<br>BGM 2026</span><span class="cv-bot">17 TRACKS · 36 MIN</span></div>'
+      ? '<div class="pl-cover" aria-hidden="true"><span class="cv-top">KLAY GYM</span><span class="cv-mid">WORKOUT<br>BGM 2027</span><span class="cv-bot">14 TRACKS · 35 MIN</span></div>'
       : '<div class="pl-cover sm" aria-hidden="true"><span class="cv-mono">K</span></div>';
     return '<div class="player ' + kind + '" data-player>' +
       '<div class="pl-top">' + cover +
@@ -1685,6 +1689,8 @@
     });
     var lists = document.querySelectorAll("[data-list]");
     for(var j=0;j<lists.length;j++){ lists[j].innerHTML = h; }
+    var yts = document.querySelectorAll(".bgm-yt");
+    for(var y=0;y<yts.length;y++){ yts[y].setAttribute("href", BGM_YT); }
   })();
 
   var bgmAudio = new Audio();
@@ -1753,7 +1759,7 @@
     try{
       var t = TRACKS[BGM.idx];
       navigator.mediaSession.metadata = new window.MediaMetadata({
-        title: t.t, artist: "클라이짐", album: "Workout BGM 2026",
+        title: t.t, artist: "클라이짐", album: "Workout BGM 2027",
         artwork: [{ src: "icon-512.png", sizes: "512x512", type: "image/png" }]
       });
     }catch(e){}
@@ -2441,7 +2447,7 @@
     document.getElementById("page-trainer").classList.remove("on");
     document.getElementById("page-bgm").classList.add("on");
     document.body.classList.add("member-only", "bgm-only");
-    document.title = "클라이짐 · 운동 BGM (17곡)";
+    document.title = "클라이짐 · 운동 BGM (14곡)";
     var bgmNav = document.querySelector(".nav");
     if(bgmNav) bgmNav.style.display = "none";
     setSync(null);
