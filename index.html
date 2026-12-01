@@ -451,6 +451,7 @@
   .bgm-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
   .bgm-body .pl-list{overflow:visible;flex:none;margin-top:13px}
   .ytpl{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+  .ytpl:first-child,.bgm-body .ytpl:first-child{margin-top:12px;padding-top:0;border-top:0}
   .bgm-body .ytpl{padding-bottom:4px}
   .ytpl-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
   .ytpl-hd b{font-size:11px;font-weight:800;letter-spacing:-.01em;color:#E7EAEE}
@@ -846,20 +847,20 @@
       <div data-player-slot="page"></div>
     </section>
 
-    <section class="card" aria-label="트랙 목록">
-      <div class="card-hd">
-        <div class="card-title">트랙 14곡</div>
-        <span class="bgm-count">35:24</span>
-      </div>
-      <div class="pl-list" data-list="page"></div>
-    </section>
-
     <section class="card" aria-label="유튜브 플레이리스트">
       <div class="card-hd">
         <div class="card-title">유튜브 플레이리스트 <span class="card-sub" data-ytpl-count>6개</span></div>
         <button type="button" class="bgm-share" id="bgm-copy">링크 복사</button>
       </div>
       <div class="ytpl-list" data-ytpl="page"></div>
+    </section>
+
+    <section class="card" aria-label="트랙 목록">
+      <div class="card-hd">
+        <div class="card-title">트랙 14곡</div>
+        <span class="bgm-count">35:24</span>
+      </div>
+      <div class="pl-list" data-list="page"></div>
     </section>
 
     <p class="foot-note"><b>클라이짐</b> · 서울 강서구 공항대로55길 47 대륙빌딩 5층<br>증미역 도보 5분 · 문의 02-2659-2535</p>
@@ -900,11 +901,11 @@
   </header>
   <div data-player-slot="sheet"></div>
   <div class="bgm-body">
-    <div class="pl-list" data-list="sheet"></div>
     <section class="ytpl" aria-label="유튜브 플레이리스트">
       <div class="ytpl-hd"><b>유튜브 플레이리스트</b><span data-ytpl-count>6개</span></div>
       <div class="ytpl-list" data-ytpl="sheet"></div>
     </section>
+    <div class="pl-list" data-list="sheet"></div>
   </div>
 </section>
 
