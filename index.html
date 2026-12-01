@@ -447,6 +447,26 @@
   .bgm-share:active{color:var(--accent);border-color:var(--accent-line)}
   .bgm-count{font-size:10.5px;color:var(--muted-2);font-variant-numeric:tabular-nums}
 
+  /* ---------- 유튜브 플레이리스트 (우리 채널 공개 플리) ---------- */
+  .bgm-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
+  .bgm-body .pl-list{overflow:visible;flex:none;margin-top:13px}
+  .ytpl{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+  .bgm-body .ytpl{padding-bottom:4px}
+  .ytpl-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+  .ytpl-hd b{font-size:11px;font-weight:800;letter-spacing:-.01em;color:#E7EAEE}
+  .ytpl-hd span{font-size:10px;color:var(--muted-2);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .ytpl-row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.05);text-decoration:none;color:inherit}
+  .ytpl-row:last-child{border-bottom:0;padding-bottom:3px}
+  .ytpl-n{width:18px;flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--muted-2);font-variant-numeric:tabular-nums;text-align:center}
+  .ytpl-txt{flex:1;min-width:0}
+  .ytpl-txt b{display:block;font-size:12.5px;font-weight:600;letter-spacing:-.02em;color:#E7EAEE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ytpl-txt small{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:10px;color:var(--muted-2);white-space:nowrap;overflow:hidden}
+  .ytpl-tag{flex:0 0 auto;font-size:9px;font-weight:700;letter-spacing:0;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(201,255,77,.18);border-radius:999px;padding:1.5px 6px}
+  .ytpl-go{width:27px;height:27px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);transition:color .15s ease,border-color .15s ease,background .15s ease}
+  .ytpl-go svg{width:11px;height:11px}
+  .ytpl-row:active .ytpl-go{color:var(--accent);border-color:var(--accent-line);background:var(--accent-dim)}
+  .ytpl-row:active .ytpl-txt b{color:var(--accent)}
+
   /* ---------- 12월 챌린지 ---------- */
   .ch-goal{font-size:9.5px;font-weight:800;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(201,255,77,.2);border-radius:999px;padding:2.5px 7px;letter-spacing:.01em;margin-left:2px}
   .ch-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 13px}
@@ -824,7 +844,6 @@
       <h1 class="bgm-h1">운동 BGM<span>14곡 · 35분 · 셔플로 이어서</span></h1>
       <p class="bgm-lead">PT·개인운동 할 때 그대로 틀어두세요. 재생을 누르면 14곡이 순서대로 이어집니다.</p>
       <div data-player-slot="page"></div>
-      <p class="bgm-share-row"><a class="bgm-yt" href="https://youtu.be/5hZWl8sjnEs" target="_blank" rel="noopener noreferrer">유튜브에서 풀버전 듣기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a><button type="button" class="bgm-share" id="bgm-copy">링크 복사</button></p>
     </section>
 
     <section class="card" aria-label="트랙 목록">
@@ -833,6 +852,14 @@
         <span class="bgm-count">35:24</span>
       </div>
       <div class="pl-list" data-list="page"></div>
+    </section>
+
+    <section class="card" aria-label="유튜브 플레이리스트">
+      <div class="card-hd">
+        <div class="card-title">유튜브 플레이리스트 <span class="card-sub" data-ytpl-count>6개</span></div>
+        <button type="button" class="bgm-share" id="bgm-copy">링크 복사</button>
+      </div>
+      <div class="ytpl-list" data-ytpl="page"></div>
     </section>
 
     <p class="foot-note"><b>클라이짐</b> · 서울 강서구 공항대로55길 47 대륙빌딩 5층<br>증미역 도보 5분 · 문의 02-2659-2535</p>
@@ -872,8 +899,13 @@
     <button type="button" class="bgm-x" id="bgm-close" aria-label="플레이어 닫기">×</button>
   </header>
   <div data-player-slot="sheet"></div>
-  <p class="bgm-yt-row"><a class="bgm-yt" href="https://youtu.be/5hZWl8sjnEs" target="_blank" rel="noopener noreferrer">유튜브에서 풀버전 듣기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a></p>
-  <div class="pl-list" data-list="sheet"></div>
+  <div class="bgm-body">
+    <div class="pl-list" data-list="sheet"></div>
+    <section class="ytpl" aria-label="유튜브 플레이리스트">
+      <div class="ytpl-hd"><b>유튜브 플레이리스트</b><span data-ytpl-count>6개</span></div>
+      <div class="ytpl-list" data-ytpl="sheet"></div>
+    </section>
+  </div>
 </section>
 
 <!-- ================= 12월 챌린지 인증 SHEET ================= -->
@@ -1692,6 +1724,32 @@
     for(var j=0;j<lists.length;j++){ lists[j].innerHTML = h; }
     var yts = document.querySelectorAll(".bgm-yt");
     for(var y=0;y<yts.length;y++){ yts[y].setAttribute("href", BGM_YT); }
+  })();
+
+  /* ---------- 유튜브 플레이리스트 (우리 채널 @setoo28 공개 플리) ---------- */
+  var YTPL = [
+    { id:"5hZWl8sjnEs", t:"2027 새해 운동 그루브 R&B 힙합", m:"14곡 · 35분", tag:"메인 · 광고 없음" },
+    { id:"01HpKJPvQuc", t:"2027 새해 운동 작심삼일 방지 플리", m:"13곡 · 29분", tag:"웨이트 · 러닝" },
+    { id:"xpWjXtIXbkQ", t:"2026 연말 홈파티 스윙 재즈힙합", m:"18곡 · 51분", tag:"하이텐션 · 51분" },
+    { id:"8uENST3iIm8", t:"2026 연말 스윙 재즈힙합", m:"8곡 · 19분", tag:"스윙 비트" },
+    { id:"2Xy-tkbMPRM", t:"크리스마스 재즈 힙합 10곡", m:"10곡 · 19분", tag:"겨울 · 카페" },
+    { id:"0lkqKbrjTTo", t:"트렌디 크리스마스 캐럴 20곡", m:"20곡 · 55분", tag:"홀리데이 · 1시간" }
+  ];
+
+  (function buildYtpl(){
+    var go = '<span class="ytpl-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>';
+    var h = "";
+    YTPL.forEach(function(p, k){
+      h += '<a class="ytpl-row" href="https://youtu.be/' + p.id + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.t) + ' 유튜브에서 열기">' +
+             '<span class="ytpl-n">' + (k+1) + '</span>' +
+             '<span class="ytpl-txt"><b>' + esc(p.t) + '</b><small>' + esc(p.m) + '<span class="ytpl-tag">' + esc(p.tag) + '</span></small></span>' +
+             go +
+           '</a>';
+    });
+    var boxes = document.querySelectorAll("[data-ytpl]");
+    for(var i=0;i<boxes.length;i++){ boxes[i].innerHTML = h; }
+    var counts = document.querySelectorAll("[data-ytpl-count]");
+    for(var c=0;c<counts.length;c++){ counts[c].textContent = YTPL.length + "개"; }
   })();
 
   var bgmAudio = new Audio();
