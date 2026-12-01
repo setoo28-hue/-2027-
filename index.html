@@ -449,7 +449,11 @@
 
   /* ---------- 유튜브 플레이리스트 (우리 채널 공개 플리) ---------- */
   .bgm-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
-  .bgm-body .pl-list{overflow:visible;flex:none;margin-top:13px}
+  .bgm-body .pl-list{overflow:visible;flex:none;margin-top:8px;border-top:0;padding-top:0}
+  .pl-hd{display:none}
+  .bgm-body .pl-hd{display:flex;align-items:baseline;gap:6px;margin-top:16px;padding-top:13px;padding-right:6px;border-top:1px solid var(--line)}
+  .pl-hd b{font-size:11px;font-weight:800;letter-spacing:-.01em;color:#E7EAEE}
+  .pl-hd span{font-size:10px;color:var(--muted-2);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
   .ytpl{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
   .ytpl:first-child,.bgm-body .ytpl:first-child{margin-top:12px;padding-top:0;border-top:0}
   .bgm-body .ytpl{padding-bottom:4px}
@@ -905,6 +909,7 @@
       <div class="ytpl-hd"><b>유튜브 플레이리스트</b><span data-ytpl-count>6개</span></div>
       <div class="ytpl-list" data-ytpl="sheet"></div>
     </section>
+    <div class="pl-hd"><b>앱에서 바로 재생</b><span>14곡 · 35:24</span></div>
     <div class="pl-list" data-list="sheet"></div>
   </div>
 </section>
