@@ -1465,11 +1465,6 @@ activeId = S.members[0] ? S.members[0].id : null;
 S.members.forEach(m => { UI[m.id] = { months: 3, disc: false }; });
 render();
 
-/* 디버그용: 콘솔 오류 수집 (화면에는 보이지 않음) */
-window.__errs = [];
-window.addEventListener('error', function(ev){ window.__errs.push(String(ev.message)); });
-window.addEventListener('unhandledrejection', function(ev){ window.__errs.push('promise: ' + String(ev.reason)); });
-
 })();
 </script>
 </body>
