@@ -376,7 +376,7 @@
   .bgm-x:active{color:var(--accent);border-color:var(--accent-line)}
 
   .player{display:flex;flex-direction:column}
-  .player.sheet{flex:0 0 auto}
+  .player.mini{flex:0 0 auto}
   .player .pl-top{display:flex;align-items:center;gap:12px}
   .player.page .pl-top{display:block}
   .pl-cover{
@@ -1652,10 +1652,11 @@
   function fmtT(sec){ sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec/60) + ":" + ("0" + (sec % 60)).slice(-2); }
 
   function playerHTML(kind){
+    var cls = kind === "page" ? "page" : "mini";   /* 시트용은 mini — .sheet 는 챌린지 시트 클래스와 겹쳐서 쓰지 않는다 */
     var cover = kind === "page"
       ? '<div class="pl-cover" aria-hidden="true"><span class="cv-top">KLAY GYM</span><span class="cv-mid">WORKOUT<br>BGM 2027</span><span class="cv-bot">14 TRACKS · 35 MIN</span></div>'
       : '<div class="pl-cover sm" aria-hidden="true"><span class="cv-mono">K</span></div>';
-    return '<div class="player ' + kind + '" data-player>' +
+    return '<div class="player ' + cls + '" data-player>' +
       '<div class="pl-top">' + cover +
         '<div class="pl-txt">' +
           '<p class="pl-lb">NOW PLAYING</p>' +
