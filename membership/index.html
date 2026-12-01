@@ -280,7 +280,7 @@
   select.input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8B929E 50%),linear-gradient(135deg,#8B929E 50%,transparent 50%);background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;background-size:5px 5px;background-repeat:no-repeat}
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .add-box{margin-top:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
-  .add-box .input{background:#15181D}
+  .add-box .input{background-color:#15181D}
   .del{width:28px;height:28px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;color:var(--muted-2);background:rgba(255,255,255,.03);border:1px solid transparent}
   .del:active{color:#FF8A8A;border-color:rgba(255,120,120,.3);background:rgba(255,120,120,.08)}
   .del svg{width:12px;height:12px}
@@ -667,7 +667,7 @@ function confirmRenewal(m, req){
   const c = calc(m);
   if (req.discId){
     const dc = couponById(m, req.discId);
-    if (dc && dc.status === '보관'){ dc.status = '사용'; dc.usedAt = todayISO(); }
+    if (dc && dc.status === '보관'){ dc.status = '사용'; dc.usedAt = todayISO(); dc.folded = true; }
   }
   const base = addMonths(c.end, req.months);
   m.endDate = base;
@@ -1159,6 +1159,9 @@ function updateDerived(){
   if (!m) return;
   const c = calc(m);
   const st = statusOf(m);
+  const startEl = $('#shStart'), endEl = $('#shEnd');
+  if (startEl && document.activeElement !== startEl) startEl.value = m.startDate;
+  if (endEl && document.activeElement !== endEl) endEl.value = m.endDate;
   const dday = $('#shDday'); if (dday) dday.textContent = ddayLabel(c.remain) + ' · ' + st.label;
   const eff = $('#shEffEnd'); if (eff) eff.textContent = fmtD(c.end);
   const note = $('#shEffNote');
