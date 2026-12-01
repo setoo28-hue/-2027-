@@ -2031,7 +2031,7 @@
 
     document.getElementById("ch-goal-label").textContent = goal + "회";
     document.getElementById("ch-count").textContent = n + " / " + goal;
-    document.getElementById("ch-big").innerHTML = n + '<small>/ ' + goal + '회</small>';
+    document.getElementById("ch-big").innerHTML = n + ' <small>/ ' + goal + '회</small>';
     document.getElementById("ch-note").innerHTML = (goal - n) > 0
       ? "완주까지 <em>" + (goal - n) + "회</em> 남음"
       : "<em>완주</em> · 보상 신청하세요";
@@ -2363,6 +2363,13 @@
         ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2);
         if(i < n){ ctx.fillStyle = "#C9FF4D"; ctx.fill(); }
         else { ctx.fillStyle = "rgba(255,255,255,.05)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.stroke(); }
+      }
+
+      /* 오늘 한 줄 */
+      var memo = t ? (t.memo || "") : "";
+      if(memo){
+        ctx.fillStyle = "#8B929E"; ctx.font = sFont(33, 600);
+        ctx.fillText("“" + memo + "”", PAD, sy + 112, W - PAD * 2);
       }
 
       /* 하단 */
