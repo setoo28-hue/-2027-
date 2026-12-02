@@ -200,6 +200,41 @@
   .pending b{display:block;font-size:12.5px;font-weight:800;color:var(--warn)}
   .pending p{margin:5px 0 0;font-size:11.5px;color:#E7DCC4;line-height:1.55}
 
+  /* price table */
+  .price-row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+  .price-row:last-of-type{border-bottom:0}
+  .price-row > b{font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:var(--muted)}
+  .price-slogan{font-size:10.5px;color:var(--muted-2);font-weight:600;line-height:1.35;letter-spacing:-.01em}
+  .price-amt{text-align:right;font-size:13px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .price-amt span{display:block;font-size:9.5px;color:var(--muted-2);font-weight:700;margin-top:2px;letter-spacing:0}
+  .price-row.cur{background:linear-gradient(90deg,rgba(201,255,77,.10),rgba(201,255,77,0));border-radius:12px;border-bottom-color:transparent;padding:10px 9px;margin:0 -9px}
+  .price-row.cur > b,.price-row.cur .price-amt{color:var(--accent)}
+  .price-row.cur .price-slogan{color:#C6CBD3}
+
+  /* hold request */
+  .hold-req{padding:11px 12px;border-radius:12px;background:var(--warn-dim);border:1px solid var(--warn-line);margin-bottom:8px}
+  .hold-req b{display:block;font-size:12px;font-weight:800;color:var(--warn)}
+  .hold-req p{margin:4px 0 0;font-size:10.5px;color:#E7DCC4;line-height:1.55}
+
+  /* instagram dm */
+  #dm .sheet{height:auto;max-height:92dvh}
+  #dm .sheet-body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .dm-lead{font-size:11.5px;color:var(--muted);line-height:1.65;margin:0 0 10px;letter-spacing:-.01em}
+  .dm-steps{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+  .dm-steps div{display:flex;gap:7px;font-size:11px;color:#D5DAE1;font-weight:600;line-height:1.5}
+  .dm-steps i{flex:0 0 auto;width:16px;height:16px;border-radius:50%;background:var(--accent-dim);border:1px solid var(--accent-line);color:var(--accent);font-size:9px;font-weight:800;display:grid;place-items:center;font-style:normal;margin-top:1px}
+  .msg-preview{display:block;width:100%;height:292px;resize:none;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:11px;line-height:1.65;color:#DDE2E8;letter-spacing:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow:auto}
+  .msg-preview:focus{outline:none;border-color:var(--line-2)}
+  .copy-state{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--accent);margin:8px 0 0;line-height:1.5}
+  .copy-state.off{color:var(--muted-2)}
+  .ig-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:48px;border-radius:14px;margin-top:12px;color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;background:linear-gradient(120deg,#F9CE34 0%,#EE2A7B 46%,#6228D7 100%);box-shadow:0 8px 22px rgba(238,42,123,.22)}
+  .ig-btn:active{transform:scale(.995)}
+  .ig-link{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--muted);text-decoration:none;padding:8px 0}
+  .ig-link:active{color:var(--accent)}
+  .foot-links{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:9px 0 0}
+  .foot-links a{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--muted);text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:6px 11px}
+  .foot-links a:active{border-color:var(--accent-line);color:var(--accent)}
+
   .foot-note{text-align:center;font-size:10px;color:var(--muted-2);line-height:1.7;padding:6px 0 2px}
   .foot-note b{color:var(--muted);font-weight:700}
 
@@ -321,6 +356,7 @@
   <main class="page on" id="page-member">
     <div class="picker" id="memberChips"></div>
     <div id="mHero"></div>
+    <div id="mPrice"></div>
     <div id="mHold"></div>
     <div id="mAttend"></div>
     <div id="mCoupon"></div>
@@ -329,6 +365,10 @@
       <b>예시 화면</b>입니다. 실제 회원 정보가 아니며, 수정한 내용은 이 브라우저에만 저장됩니다.<br>
       클라이짐 · 강서구 공항대로55길 47 대륙빌딩 5층 · 증미역 도보 5분
     </p>
+    <div class="foot-links">
+      <a href="https://ig.me/m/klygym" target="_blank" rel="noopener noreferrer">@klygym 인스타 DM</a>
+      <a href="https://www.instagram.com/klygym/" target="_blank" rel="noopener noreferrer">인스타그램 프로필</a>
+    </div>
   </main>
 
   <main class="page" id="page-trainer">
@@ -343,8 +383,13 @@
     <button class="add-member" data-act="add-member">+ 새 회원 등록</button>
     <div class="card" id="tSettings"></div>
     <p class="foot-note">
-      회원권 예시 화면입니다. 수정한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.
+      회원권 예시 화면입니다. 수정한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.<br>
+      회원 신청 접수는 @klygym 인스타 DM으로 전달됩니다.
     </p>
+    <div class="foot-links">
+      <a href="https://ig.me/m/klygym" target="_blank" rel="noopener noreferrer">@klygym 인스타 DM</a>
+      <a href="https://www.instagram.com/klygym/" target="_blank" rel="noopener noreferrer">인스타그램 프로필</a>
+    </div>
   </main>
 </div>
 
@@ -353,6 +398,29 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-label="회원 관리">
     <div class="sheet-hd" id="sheetHd"></div>
     <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="dm">
+  <div class="backdrop" data-act="dm-close"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="인스타그램 DM 신청">
+    <div class="sheet-hd">
+      <div class="sh-title"><h3 id="dmTitle">신청 메시지</h3><p id="dmSub">@klygym</p></div>
+      <button class="close-btn" data-act="dm-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="dm-lead">신청 내용을 정리해 <b>클립보드에 복사</b>했어요. 아래 버튼으로 클라이짐 인스타 DM을 열고 붙여넣기만 하면 접수됩니다.</p>
+      <div class="dm-steps">
+        <div><i>1</i><span>@klygym 인스타 DM 열기</span></div>
+        <div><i>2</i><span>입력창을 길게 눌러 <b>붙여넣기</b></span></div>
+        <div><i>3</i><span>전송하면 센터에서 확인 후 적용</span></div>
+      </div>
+      <textarea class="msg-preview" id="dmMsg" readonly spellcheck="false" aria-label="신청 메시지 미리보기"></textarea>
+      <p class="copy-state" id="dmCopyState">메시지를 복사하는 중...</p>
+      <button class="btn-soft wide" data-act="dm-copy">메시지 다시 복사</button>
+      <a class="ig-btn" id="dmOpen" href="https://ig.me/m/klygym" target="_blank" rel="noopener noreferrer">@klygym 인스타 DM으로 바로 보내기</a>
+      <a class="ig-link" href="https://www.instagram.com/klygym/" target="_blank" rel="noopener noreferrer">인스타그램 프로필 @klygym 열기</a>
+    </div>
   </div>
 </div>
 
@@ -416,10 +484,32 @@ const RULES = [
 ];
 
 /* =========================================================
+   회원권 가격표 (VAT 포함 · 실제 판매가)
+   ========================================================= */
+const PLANS = [
+  { months:1,  price:77000,  slogan:'기초 체력 강화' },
+  { months:3,  price:198000, slogan:'근력 증가, 몸의 변화 체감' },
+  { months:6,  price:297000, slogan:'눈에 보이는 몸의 변화' },
+  { months:12, price:528000, slogan:'꾸준한 관리의 시작' }
+];
+const IG = 'klygym';
+const IG_DM = 'https://ig.me/m/' + IG;
+const IG_PROFILE = 'https://www.instagram.com/' + IG + '/';
+const planByMonths = n => PLANS.find(p => p.months === +n) || PLANS[1];
+const planPrice = (price, months) => Math.round((+price || 0) / (+months || 1));
+function planOf(m){
+  if (!m) return PLANS[1];
+  const fromName = (String(m.plan || '').match(/(\d+)\s*개월/) || [])[1];
+  return planByMonths(m.planMonths || fromName || 3);
+}
+
+/* =========================================================
    상태
    ========================================================= */
 let S, view = 'member', activeId = null, couponTab = '보관', sheetId = null, renewMonths = 3, resetArm = 0;
 const UI = {}; // 회원별 재연장 UI 상태 {months, disc}
+const holdDraft = { start: todayISO(), days: 7, memo: '' }; // 회원 휴회 신청 입력값
+let dmState = null; // 마지막 DM 신청 {kind, memberId, payloadId, text}
 
 function load(){
   try{
@@ -429,7 +519,7 @@ function load(){
       if (d && Array.isArray(d.members) && d.members.length) return normalize(d);
     }
   }catch(e){ /* 손상된 저장값은 새로 만든다 */ }
-  const fresh = seed();
+  const fresh = normalize(seed());
   persist(fresh);
   return fresh;
 }
@@ -439,9 +529,11 @@ function normalize(d){
   d.members.forEach(m => {
     m.holds = m.holds || []; m.attendance = m.attendance || [];
     m.coupons = m.coupons || []; m.renewals = m.renewals || []; m.rewards = m.rewards || {};
+    m.holdReqs = m.holdReqs || [];
     if (!m.weeklyGoal) m.weeklyGoal = 3;
     if (!m.monthGoal) m.monthGoal = 12;
-    if (!m.monthly) m.monthly = 250000;
+    if (!m.planMonths) m.planMonths = +((String(m.plan || '').match(/(\d+)\s*개월/) || [])[1]) || 3;
+    delete m.monthly; // 옛 예시 금액 필드는 가격표 값으로 대체
   });
   return d;
 }
@@ -456,7 +548,7 @@ function seed(){
 
   const m1 = {
     id:'M-1001', name:'정하윤', phone:'010-2745-****',
-    plan:'12개월 개인운동 회원권', monthly:250000,
+    plan:'12개월 개인운동 회원권', planMonths:12,
     startDate: day(-170), endDate: day(195),
     weeklyGoal:3, monthGoal:12,
     holds:[], renewals:[], memo:'',
@@ -479,7 +571,7 @@ function seed(){
 
   const m2 = {
     id:'M-1002', name:'이도현', phone:'010-8831-****',
-    plan:'3개월 개인운동 회원권', monthly:280000,
+    plan:'3개월 개인운동 회원권', planMonths:3,
     startDate: addMonths(day(7), -3), endDate: day(7),
     weeklyGoal:3, monthGoal:12,
     holds:[], renewals:[], memo:'재연장 상담 예정',
@@ -497,7 +589,7 @@ function seed(){
 
   const m3 = {
     id:'M-1003', name:'김서연', phone:'010-5012-****',
-    plan:'6개월 개인운동 회원권', monthly:240000,
+    plan:'6개월 개인운동 회원권', planMonths:6,
     startDate: day(-120), endDate: day(61),
     weeklyGoal:3, monthGoal:12,
     holds:[ { id:uid(), start: day(-3), days: 10, memo:'출장' } ],
@@ -658,14 +750,17 @@ function submitRenewal(m){
   const ui = UI[m.id] || (UI[m.id] = { months: 3, disc: false });
   const c = calc(m);
   const disc = m.coupons.find(x => x.type === 'disc' && x.status === '보관');
+  const plan = planByMonths(ui.months);
+  const useDisc = ui.disc && !!disc;
   const req = {
     id: uid(), months: ui.months, requestedAt: todayISO(), status:'신청',
-    discId: (ui.disc && disc) ? disc.id : null,
-    before: c.end, after: addMonths(renewBase(m), ui.months)
+    discId: useDisc ? disc.id : null,
+    before: renewBase(m), after: addMonths(renewBase(m), ui.months),
+    price: plan.price, finalPrice: Math.max(0, plan.price - (useDisc ? 10000 : 0))
   };
   m.renewals.push(req);
   persist(); render();
-  toast(ui.months + '개월 재연장 신청 완료 · 트레이너 확인 대기');
+  sendRequest('renew', m, req);
 }
 function confirmRenewal(m, req){
   const c = calc(m);
@@ -683,9 +778,10 @@ function confirmRenewal(m, req){
     if (COUPON[x.type] && COUPON[x.type].kind === 'extend' && x.status === '사용') x.folded = true;
   });
   const discount = req.discId ? 10000 : 0;
+  const amount = Math.max(0, (req.price != null ? req.price : planByMonths(req.months).price) - discount);
   const rec = {
     months: req.months, requestedAt: req.requestedAt || todayISO(), status:'완료',
-    completedAt: todayISO(), amount: Math.max(0, (m.monthly || 0) * req.months - discount), discount
+    completedAt: todayISO(), amount, discount
   };
   const existing = req.id ? m.renewals.find(r => r.id === req.id) : null;
   if (existing) Object.assign(existing, rec);
@@ -698,6 +794,118 @@ function confirmRenewal(m, req){
 function rejectRenewal(m, req){
   req.status = '거절';
   persist(); render(); toast('재연장 신청을 거절 처리했습니다');
+}
+
+/* =========================================================
+   인스타 DM 신청 (쿠폰 적용 · 휴회 · 재연장)
+   ========================================================= */
+function requestMessage(kind, m, payload){
+  const c = calc(m);
+  const plan = planOf(m);
+  const L = [];
+  L.push('[클라이짐 · 인스타 DM 신청]');
+  L.push('');
+  L.push('구분 : ' + (kind === 'coupon' ? '쿠폰 적용 신청' : kind === 'hold' ? '휴회 신청' : '재연장 신청'));
+  L.push('회원 : ' + m.name + (m.id ? ' (' + m.id + ')' : ''));
+  L.push('회원권 : ' + (m.plan || (plan.months + '개월 개인운동 회원권')) + ' · ' + won(plan.price) + '원 (VAT 포함)');
+  L.push('기간 : ' + fmtD(c.start) + ' ~ ' + fmtD(c.end));
+  if (c.holdDays) L.push('반영 휴회 : ' + c.holdDays + '일');
+  if (c.extDays) L.push('반영 연장 : ' + c.extDays + '일');
+  L.push('남은 기간 : ' + ddayLabel(c.remain) + ' / 전체 ' + c.total + '일');
+  L.push('최근 30일 출석 : ' + window30(m).length + '회');
+  L.push('');
+  L.push('[신청 내용]');
+  if (kind === 'coupon'){
+    const cp = payload.coupon || {};
+    const meta = COUPON[cp.type] || {};
+    L.push('쿠폰 : ' + (meta.label || '쿠폰') + ' (발급 ' + fmtD(cp.issuedAt) + (cp.source ? ' · ' + cp.source : '') + ')');
+    L.push('요청 : ' + (meta.kind === 'extend'
+      ? '회원권 종료일 ' + meta.days + '일 연장 적용'
+      : (meta.label || '쿠폰') + ' 사용 적용'));
+  } else if (kind === 'hold'){
+    L.push('휴회 시작일 : ' + fmtD(payload.start));
+    L.push('휴회 일수 : ' + payload.days + '일');
+    if (payload.memo) L.push('사유 : ' + payload.memo);
+    L.push('예상 종료일 : ' + fmtD(addDays(c.end, payload.days)) + ' (현재 ' + fmtD(c.end) + ' + ' + payload.days + '일)');
+  } else {
+    const rp = planByMonths(payload.months);
+    L.push('재연장 기간 : ' + payload.months + '개월');
+    L.push('정가 : ' + won(rp.price) + '원 (VAT 포함 · 월 ' + won(planPrice(rp.price, rp.months)) + '원)');
+    if (payload.discId) L.push('쿠폰 : 재연장 1만 원 할인권 1장 적용');
+    L.push('결제 예정 금액 : ' + won(payload.finalPrice != null ? payload.finalPrice : rp.price) + '원');
+    L.push('적용 기간 : ' + fmtD(payload.before || renewBase(m)) + ' ~ ' + fmtD(payload.after || addMonths(renewBase(m), payload.months)));
+  }
+  L.push('');
+  L.push('신청일 : ' + fmtD(todayISO()) + ' · 회원권 앱에서 보냄');
+  return L.join('\n');
+}
+function sendRequest(kind, m, payload){
+  const text = requestMessage(kind, m, payload);
+  dmState = { kind, memberId: m.id, payloadId: payload && payload.id, text };
+  const titles = { coupon:'쿠폰 적용 신청', hold:'휴회 신청', renew:'재연장 신청' };
+  $('#dmTitle').textContent = titles[kind] + ' 메시지';
+  $('#dmSub').textContent = m.name + ' · @' + IG;
+  $('#dmMsg').value = text;
+  $('#dmCopyState').className = 'copy-state off';
+  $('#dmCopyState').textContent = '메시지를 복사하는 중...';
+  openDm();
+  copyText(text).then(ok => {
+    setCopyState(ok);
+    toast(ok ? '신청 메시지를 복사했어요 · 인스타 DM에 붙여넣으세요' : '메시지를 길게 눌러 직접 복사해 주세요');
+  });
+}
+function copyText(text){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function setCopyState(ok){
+  const el = $('#dmCopyState');
+  if (!el) return;
+  el.className = 'copy-state' + (ok ? '' : ' off');
+  el.textContent = ok
+    ? '✔ 메시지를 복사했어요 · 인스타 DM에 붙여넣기만 하면 됩니다'
+    : '⚠ 자동 복사가 막혔어요 · 위 메시지를 길게 눌러 직접 복사해 주세요';
+}
+function openDm(){
+  $('#dm').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeDm(){
+  $('#dm').classList.remove('on');
+  document.body.style.overflow = '';
+}
+function applyCouponRequest(m, c){
+  if (!c || c.status !== '보관') return;
+  c.status = '신청';
+  c.requestedAt = todayISO();
+  persist(); render();
+  sendRequest('coupon', m, { coupon: c });
+}
+function requestHold(m){
+  const days = Math.max(0, parseInt(holdDraft.days, 10) || 0);
+  if (!holdDraft.start || !(days > 0)){ toast('휴회 시작일과 일수를 확인해 주세요'); return; }
+  const req = {
+    id: uid(), start: holdDraft.start, days, memo: (holdDraft.memo || '').trim(),
+    status:'신청', requestedAt: todayISO()
+  };
+  m.holdReqs.push(req);
+  persist(); render();
+  sendRequest('hold', m, req);
 }
 
 /* =========================================================
@@ -730,6 +938,7 @@ function renderMember(){
       esc(x.name) + '</button>').join('');
 
   $('#mHero').innerHTML   = heroHTML(m);
+  $('#mPrice').innerHTML  = priceHTML(m);
   $('#mHold').innerHTML   = holdHTML(m);
   $('#mAttend').innerHTML = attendHTML(m);
   $('#mCoupon').innerHTML = couponHTML(m);
@@ -747,7 +956,7 @@ function heroHTML(m){
       '<div class="hero-txt">' +
         '<p class="eyebrow">MY MEMBERSHIP</p>' +
         '<h1>' + esc(m.name) + ' <span>회원님</span></h1>' +
-        '<p class="hero-sub">' + esc(m.plan) + '</p>' +
+        '<p class="hero-sub">' + esc(m.plan) + ' · ' + won(planOf(m).price) + '원 <span style="color:var(--muted-2)">VAT 포함</span></p>' +
       '</div>' +
       '<div class="ring">' +
         '<svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">' +
@@ -774,6 +983,23 @@ function heroHTML(m){
   '</section>';
 }
 
+function priceHTML(m){
+  const cur = planOf(m).months;
+  return '<section class="card" aria-label="회원권 가격표">' +
+    '<div class="card-hd">' +
+      '<div class="card-title">' + ico('ticket') + '회원권 가격표</div>' +
+      '<div class="card-sub">VAT 포함 금액</div>' +
+    '</div>' +
+    PLANS.map(p =>
+      '<div class="price-row' + (p.months === cur ? ' cur' : '') + '">' +
+        '<b>' + p.months + '개월</b>' +
+        '<span class="price-slogan">' + p.slogan + '</span>' +
+        '<span class="price-amt">' + won(p.price) + '원<span>월 ' + won(planPrice(p.price, p.months)) + '원</span></span>' +
+      '</div>').join('') +
+    '<p class="hint">현재 회원권은 ' + cur + '개월 · ' + won(planOf(m).price) + '원입니다. 표시 금액은 모두 VAT 포함 금액이에요.</p>' +
+  '</section>';
+}
+
 function holdHTML(m){
   const c = calc(m);
   const holds = (m.holds || []).slice().sort((a, b) => String(b.start).localeCompare(String(a.start)));
@@ -789,17 +1015,46 @@ function holdHTML(m){
       }).join('')
     : '<p class="empty">등록된 휴회가 없습니다</p>';
 
+  const reqs = (m.holdReqs || []).filter(r => r.status === '신청');
+  const reqHTML = reqs.map(r => {
+    const end = addDays(r.start, (+r.days || 1) - 1);
+    return '<div class="hold-req">' +
+      '<b>휴회 ' + r.days + '일 신청 · 센터 확인 대기</b>' +
+      '<p>' + fmtD(r.start) + ' ~ ' + fmtD(end) + (r.memo ? ' · ' + esc(r.memo) : '') +
+        '<br>인스타 DM으로 접수했어요. 확인되면 종료일에 반영됩니다.</p>' +
+      '<button class="cp-btn off" style="margin-top:8px" data-act="hold-resend" data-id="' + r.id + '">메시지 다시 보내기</button>' +
+    '</div>';
+  }).join('');
+
   const calcRow = c.holdDays
     ? '<div class="calc-row"><span>휴회 ' + c.holdDays + '일 자동 반영</span>' +
         '<b>' + fmtD(m.endDate) + ' <span class="plus">→</span> ' + fmtD(c.end) + '</b></div>'
     : '<div class="calc-row"><span>휴회 등록 시 종료일이 그만큼 늘어납니다</span><b>' + fmtD(c.end) + '</b></div>';
 
-  return '<section class="card" aria-label="휴회 관리">' +
+  const d = holdDraft;
+  const days = Math.max(0, parseInt(d.days, 10) || 0);
+  const preview = (d.start && days)
+    ? '신청하면 실제 종료일 ' + fmtD(c.end) + ' → ' + fmtD(addDays(c.end, days)) + ' (+' + days + '일)'
+    : '시작일과 일수를 넣으면 종료일 미리보기가 표시됩니다.';
+
+  return '<section class="card" aria-label="휴회 신청">' +
     '<div class="card-hd">' +
       '<div class="card-title">' + ico('hold') + '휴회 관리</div>' +
       '<div class="card-sub">총 ' + c.holdDays + '일</div>' +
-    '</div>' + rows + calcRow +
-    '<p class="hint">휴회 일수만큼 회원권 종료일이 자동으로 늘어납니다. 휴회 등록·수정은 트레이너 관리에서 할 수 있어요.</p>' +
+    '</div>' + reqHTML + rows + calcRow +
+    '<div class="add-box" style="margin-top:12px">' +
+      '<div class="grid-2">' +
+        '<div class="field"><label class="label" for="mHoldStart">휴회 시작일</label>' +
+          '<input class="input" type="date" id="mHoldStart" value="' + esc(d.start) + '"></div>' +
+        '<div class="field"><label class="label" for="mHoldDays">휴회 일수</label>' +
+          '<input class="input" type="number" id="mHoldDays" min="1" max="365" value="' + (+d.days || 7) + '"></div>' +
+      '</div>' +
+      '<div class="field"><label class="label" for="mHoldMemo">사유 (선택)</label>' +
+        '<input class="input" id="mHoldMemo" placeholder="출장, 부상, 개인 사정" value="' + esc(d.memo) + '" autocomplete="off"></div>' +
+      '<p class="hint" id="mHoldPreview">' + preview + '</p>' +
+      '<button class="btn-primary" style="margin-top:11px" data-act="hold-request">휴회 신청 · 인스타 DM 보내기</button>' +
+    '</div>' +
+    '<p class="hint">휴회 일수만큼 회원권 종료일이 자동으로 늘어납니다. 신청은 @klygym 인스타 DM으로 접수돼요.</p>' +
   '</section>';
 }
 
@@ -851,23 +1106,28 @@ function attendHTML(m){
 function couponHTML(m){
   const list = (m.coupons || []).slice().sort((a, b) => String(b.issuedAt).localeCompare(String(a.issuedAt)));
   const keep = list.filter(c => c.status === '보관');
+  const pending = list.filter(c => c.status === '신청');
   const used = list.filter(c => c.status === '사용');
-  const show = couponTab === '보관' ? keep : used;
+  const show = couponTab === '보관' ? keep.concat(pending) : used;
 
   const rows = show.length ? show.map(c => {
     const meta = COUPON[c.type] || { label:'쿠폰', tag:'쿠폰', kind:'etc' };
     const isDisc = meta.kind === 'discount';
-    const act = c.status === '보관'
-      ? (isDisc
-          ? '<button class="cp-btn" data-act="coupon-to-renew" data-id="' + c.id + '">재연장에 적용</button>'
-          : '<button class="cp-btn" data-act="coupon-use" data-id="' + c.id + '">사용</button>')
-      : (c.folded
-          ? '<span class="badge ghost">반영됨</span>'
-          : '<button class="cp-btn off" data-act="coupon-undo" data-id="' + c.id + '">되돌리기</button>');
-    const meta2 = c.status === '사용'
-      ? (meta.kind === 'extend' ? '사용 ' + fmtD(c.usedAt) + ' · 종료일 +' + meta.days + '일'
-                                : '사용 ' + fmtD(c.usedAt))
-      : (esc(c.source || '발급') + ' · ' + fmtD(c.issuedAt));
+    const act = c.status === '신청'
+      ? '<button class="cp-btn off" data-act="coupon-resend" data-id="' + c.id + '">다시 보내기</button>'
+      : c.status === '보관'
+        ? (isDisc
+            ? '<button class="cp-btn" data-act="coupon-to-renew" data-id="' + c.id + '">재연장에 적용</button>'
+            : '<button class="cp-btn" data-act="coupon-apply" data-id="' + c.id + '">적용 신청</button>')
+        : (c.folded
+            ? '<span class="badge ghost">반영됨</span>'
+            : '<button class="cp-btn off" data-act="coupon-undo" data-id="' + c.id + '">되돌리기</button>');
+    const meta2 = c.status === '신청'
+      ? ('센터 확인 대기 · ' + fmtD(c.requestedAt) + ' 신청')
+      : c.status === '사용'
+        ? (meta.kind === 'extend' ? '사용 ' + fmtD(c.usedAt) + ' · 종료일 +' + meta.days + '일'
+                                  : '사용 ' + fmtD(c.usedAt))
+        : (esc(c.source || '발급') + ' · ' + fmtD(c.issuedAt));
     return '<div class="coupon">' +
       '<div class="cp-ico' + (c.status === '사용' ? ' mute' : '') + '">' + esc(meta.tag) + '</div>' +
       '<div class="cp-main"><b>' + esc(meta.label) + '</b><span>' + meta2 + '</span></div>' +
@@ -878,13 +1138,13 @@ function couponHTML(m){
   return '<section class="card" aria-label="쿠폰 보관함">' +
     '<div class="card-hd">' +
       '<div class="card-title">' + ico('ticket') + '쿠폰 보관함</div>' +
-      '<div class="card-sub">보관 ' + keep.length + '장</div>' +
+      '<div class="card-sub">보관 ' + keep.length + '장' + (pending.length ? ' · 대기 ' + pending.length : '') + '</div>' +
     '</div>' +
     '<div class="tabs">' +
       '<button class="tab' + (couponTab === '보관' ? ' on' : '') + '" data-act="coupon-tab" data-tab="보관">보관 ' + keep.length + '</button>' +
       '<button class="tab' + (couponTab === '사용' ? ' on' : '') + '" data-act="coupon-tab" data-tab="사용">사용 ' + used.length + '</button>' +
     '</div>' + rows +
-    '<p class="hint">출석 목표를 달성하면 쿠폰이 자동으로 발급됩니다. 3일·7일 연장권은 사용 즉시 종료일에 반영돼요.</p>' +
+    '<p class="hint">출석 목표를 달성하면 쿠폰이 자동으로 발급됩니다. 쿠폰 적용 신청은 @klygym 인스타 DM으로 접수되고, 센터 확인 후 종료일에 반영돼요.</p>' +
   '</section>';
 }
 
@@ -902,14 +1162,17 @@ function renewHTML(m){
         '<b>' + pending.months + '개월 재연장 신청됨</b>' +
         '<p>트레이너 확인을 기다리고 있어요. 확정되면 종료일이 ' + fmtD(pending.after || addMonths(renewBase(m), pending.months)) + '로 변경됩니다.' +
           (pending.discId ? '<br>1만 원 할인권 1장이 함께 적용됩니다.' : '') + '</p>' +
+        (pending.finalPrice != null ? '<p>결제 예정 금액 ' + won(pending.finalPrice) + '원</p>' : '') +
       '</div>' +
-      '<p class="hint">신청을 취소하려면 트레이너 관리에서 거절 처리할 수 있습니다.</p>' +
+      '<button class="btn-soft wide" data-act="renew-resend" data-id="' + pending.id + '">인스타 DM 신청 메시지 다시 보내기</button>' +
+      '<p class="hint">신청 취소는 트레이너 관리에서 거절 처리할 수 있습니다.</p>' +
     '</section>';
   }
 
   const months = ui.months;
+  const plan = planByMonths(months);
   const newEnd = addMonths(renewBase(m), months);
-  const price = (m.monthly || 0) * months;
+  const price = plan.price;
   const discUse = ui.disc && !!disc;
   const finalPrice = Math.max(0, price - (discUse ? 10000 : 0));
 
@@ -924,19 +1187,19 @@ function renewHTML(m){
     '</div>' +
     '<div style="margin-top:11px">' +
       '<div class="renew-line"><span>새 종료일</span><b>' + fmtD(newEnd) + '<em>+' + months + '개월</em></b></div>' +
-      '<div class="renew-line"><span>회원권 금액</span><b>' + won(price) + '원<em>예시</em></b></div>' +
+      '<div class="renew-line"><span>회원권 금액</span><b>' + won(price) + '원<em>VAT 포함</em></b></div>' +
+      '<div class="renew-line"><span>월 환산</span><b>' + won(planPrice(price, months)) + '원<em>' + months + '개월 기준</em></b></div>' +
       (disc ? '<button class="benefit" data-act="renew-disc">' +
           '<span class="check' + (discUse ? ' on' : '') + '">' + checkSvg() + '</span>' +
           '<span>재연장 1만 원 할인권 적용</span>' + (discUse ? '<small>-10,000원</small>' : '') +
         '</button>'
-        : '<div class="benefit"><span class="check"><svg viewBox="0 0 24 24"></svg></span>' +
-          '<span style="color:var(--muted-2)">할인권 없음 · 재연장 완료 시 1장 발급</span></div>') +
+        : '') +
       '<div class="benefit"><span class="check on">' + checkSvg() + '</span>' +
         '<span>재연장 완료 시 다음 재연장용 1만 원 할인권 발급</span></div>' +
       '<div class="renew-line"><span>예상 결제 금액</span><b>' + won(finalPrice) + '원</b></div>' +
     '</div>' +
-    '<button class="btn-primary" data-act="renew-submit">' + months + '개월 재연장 신청</button>' +
-    '<p class="hint">신청 후 트레이너가 확인하면 기간이 확정됩니다. 3일·7일 연장권은 확정 후 쿠폰 보관함에서 사용할 수 있어요.</p>' +
+    '<button class="btn-primary" data-act="renew-submit">' + months + '개월 재연장 신청 · 인스타 DM</button>' +
+    '<p class="hint">신청하면 정리된 메시지가 복사되고 @klygym 인스타 DM으로 접수됩니다. 센터 확인 후 기간이 확정돼요.</p>' +
   '</section>';
 }
 
@@ -961,7 +1224,9 @@ function renderTrainer(){
   const holdN = list.filter(x => x.c.holdNow).length;
   const soonN = list.filter(x => x.st.key === 'soon').length;
   const pendN = S.members.reduce((s, m) => s + (m.renewals || []).filter(r => r.status === '신청').length, 0);
-  $('#tSummary').textContent = '회원권 회원 ' + S.members.length + '명 · 휴회 ' + holdN + '명 · 종료 임박 ' + soonN + '명';
+  const holdPendN = S.members.reduce((s, m) => s + (m.holdReqs || []).filter(r => r.status === '신청').length, 0);
+  $('#tSummary').textContent = '회원권 회원 ' + S.members.length + '명 · 휴회 ' + holdN + '명 · 종료 임박 ' + soonN + '명' +
+    (holdPendN ? ' · 휴회 신청 ' + holdPendN : '');
   $('#tStats').innerHTML =
     '<div class="stat"><b>' + S.members.length + '</b><span>전체</span></div>' +
     '<div class="stat info"><b>' + holdN + '</b><span>휴회 중</span></div>' +
@@ -1067,8 +1332,10 @@ function sheetHTML(m){
   '<div class="grid-2">' +
     '<div class="field"><label class="label" for="shPhone">연락처</label>' +
       '<input class="input" id="shPhone" value="' + esc(m.phone || '') + '" inputmode="tel" autocomplete="off"></div>' +
-    '<div class="field"><label class="label" for="shMonthly">월 회원권 금액(원)</label>' +
-      '<input class="input" id="shMonthly" type="number" step="10000" min="0" value="' + (+m.monthly || 0) + '"></div>' +
+    '<div class="field"><label class="label" for="shPlanMonths">회원권 기간</label>' +
+      '<select class="input" id="shPlanMonths">' +
+        PLANS.map(p => '<option value="' + p.months + '"' + (planOf(m).months === p.months ? ' selected' : '') + '>' + p.months + '개월 · ' + won(p.price) + '원</option>').join('') +
+      '</select></div>' +
   '</div>' +
   '<div class="field"><label class="label" for="shPlan">회원권 이름</label>' +
     '<input class="input" id="shPlan" value="' + esc(m.plan || '') + '" autocomplete="off"></div>' +
@@ -1084,6 +1351,7 @@ function sheetHTML(m){
   '<p class="hint" id="shEffNote"></p>' +
 
   '<div class="sec"><h4>휴회 관리</h4><span id="shHoldTotal"></span></div>' +
+  '<div id="shHoldReq"></div>' +
   '<div id="shHoldList"></div>' +
   '<div class="add-box">' +
     '<div class="grid-2">' +
@@ -1132,7 +1400,14 @@ function bindSheet(){
   bind('shName', 'change', e => { m.name = e.target.value.trim() || m.name; persist(); updateSheetHeader(m); renderMember(); renderTrainerList(); });
   bind('shPhone', 'change', e => { m.phone = e.target.value.trim(); persist(); });
   bind('shPlan', 'change', e => { m.plan = e.target.value.trim() || m.plan; persist(); updateSheetHeader(m); renderMember(); renderTrainerList(); });
-  bind('shMonthly', 'change', e => { m.monthly = Math.max(0, +e.target.value || 0); persist(); renderMember(); });
+  bind('shPlanMonths', 'change', e => {
+    const n = +e.target.value;
+    m.planMonths = n;
+    m.plan = n + '개월 개인운동 회원권';
+    if ($('#shPlan')) $('#shPlan').value = m.plan;
+    persist(); updateSheetHeader(m); renderMember(); renderTrainerList();
+    toast('회원권을 ' + n + '개월 · ' + won(planByMonths(n).price) + '원으로 바꿨습니다');
+  });
   bind('shStart', 'change', e => {
     const v = e.target.value; if (!v) return;
     m.startDate = v;
@@ -1177,6 +1452,7 @@ function updateDerived(){
   const at = $('#shAttend'); if (at) at.textContent = '최근 30일 ' + window30(m).length + '회';
   const cc = $('#shCouponCount');
   if (cc) cc.textContent = '보관 ' + m.coupons.filter(x => x.status === '보관').length + '장';
+  renderHoldReq(m);
   renderHoldList(m);
   renderAttendList(m);
   renderCouponList(m);
@@ -1194,6 +1470,20 @@ function updateHoldPreview(){
   if (!start.value || !days){ box.textContent = '휴회 일수를 입력하면 종료일 미리보기가 표시됩니다.'; return; }
   const after = addDays(c.end, days);
   box.textContent = '휴회 ' + days + '일 등록 시 실제 종료일 ' + fmtD(c.end) + ' → ' + fmtD(after) + ' (+' + days + '일)';
+}
+function renderHoldReq(m){
+  const el = $('#shHoldReq'); if (!el) return;
+  const reqs = (m.holdReqs || []).filter(r => r.status === '신청');
+  el.innerHTML = reqs.map(r => {
+    const end = addDays(r.start, (+r.days || 1) - 1);
+    return '<div class="pending" style="margin-bottom:9px">' +
+      '<b>휴회 ' + r.days + '일 신청 · ' + fmtD(r.requestedAt) + ' 접수</b>' +
+      '<p>' + fmtD(r.start) + ' ~ ' + fmtD(end) + (r.memo ? ' · ' + esc(r.memo) : '') + '</p>' +
+      '<div class="grid-2" style="margin-top:10px">' +
+        '<button class="btn-soft" data-act="t-hold-approve" data-id="' + r.id + '">확정</button>' +
+        '<button class="btn-soft danger" data-act="t-hold-reject" data-id="' + r.id + '">거절</button>' +
+      '</div></div>';
+  }).join('');
 }
 function renderHoldList(m){
   const el = $('#shHoldList'); if (!el) return;
@@ -1226,12 +1516,16 @@ function renderCouponList(m){
     const meta = COUPON[c.type] || { label:'쿠폰', tag:'쿠폰' };
     const btn = c.status === '보관'
       ? '<button class="cp-btn" data-act="t-coupon-use" data-id="' + c.id + '">사용</button>'
-      : (c.folded ? '<span class="badge ghost">반영</span>'
-                  : '<button class="cp-btn off" data-act="t-coupon-undo" data-id="' + c.id + '">되돌리기</button>');
+      : c.status === '신청'
+        ? '<button class="cp-btn" data-act="t-coupon-use" data-id="' + c.id + '">적용 확정</button>'
+        : (c.folded ? '<span class="badge ghost">반영</span>'
+                    : '<button class="cp-btn off" data-act="t-coupon-undo" data-id="' + c.id + '">되돌리기</button>');
     return '<div class="coupon">' +
       '<div class="cp-ico' + (c.status === '사용' ? ' mute' : '') + '">' + esc(meta.tag) + '</div>' +
       '<div class="cp-main"><b>' + esc(meta.label) + '</b><span>' +
-        (c.status === '사용' ? '사용 ' + fmtD(c.usedAt) : '보관 · ' + esc(c.source || '')) + '</span></div>' +
+        (c.status === '사용' ? '사용 ' + fmtD(c.usedAt)
+          : c.status === '신청' ? '신청 ' + fmtD(c.requestedAt) + ' · 센터 확인 대기'
+          : '보관 · ' + esc(c.source || '')) + '</span></div>' +
       btn +
       '<button class="del" data-act="t-coupon-del" data-id="' + c.id + '" aria-label="쿠폰 삭제">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
@@ -1247,7 +1541,7 @@ function renderRenewBox(m){
     return '<div class="pending" style="margin-bottom:9px">' +
       '<b>' + r.months + '개월 재연장 신청 접수</b>' +
       '<p>' + fmtD(r.before) + ' → ' + fmtD(r.after || addMonths(r.before, r.months)) + ' · ' +
-        (disc ? '1만 원 할인권 적용' : '할인권 없음') + '</p>' +
+        (disc ? '1만 원 할인권 적용' : '할인권 없음') + (r.finalPrice != null ? ' · ' + won(r.finalPrice) + '원' : '') + '</p>' +
       '<div class="grid-2" style="margin-top:10px">' +
         '<button class="btn-soft" data-act="t-renew-confirm" data-id="' + r.id + '">확정</button>' +
         '<button class="btn-soft danger" data-act="t-renew-reject" data-id="' + r.id + '">거절</button>' +
@@ -1304,6 +1598,36 @@ document.addEventListener('click', function(e){
   if (act === 'checkin'){ if (m) checkin(m); return; }
   if (act === 'coupon-tab'){ couponTab = el.dataset.tab; renderMember(); return; }
   if (act === 'coupon-use'){ if (m) useCoupon(m, el.dataset.id); return; }
+  if (act === 'coupon-apply'){
+    const c = couponById(m, el.dataset.id);
+    if (c) applyCouponRequest(m, c);
+    return;
+  }
+  if (act === 'coupon-resend'){
+    const c = couponById(m, el.dataset.id);
+    if (c) sendRequest('coupon', m, { coupon: c });
+    return;
+  }
+  if (act === 'hold-request'){ if (m) requestHold(m); return; }
+  if (act === 'hold-resend'){
+    const r = (m.holdReqs || []).find(x => x.id === el.dataset.id);
+    if (r) sendRequest('hold', m, r);
+    return;
+  }
+  if (act === 'renew-resend'){
+    const r = (m.renewals || []).find(x => x.id === el.dataset.id);
+    if (r) sendRequest('renew', m, r);
+    return;
+  }
+  if (act === 'dm-copy'){
+    const txt = $('#dmMsg').value;
+    copyText(txt).then(ok => {
+      setCopyState(ok);
+      toast(ok ? '메시지를 다시 복사했어요' : '메시지를 길게 눌러 직접 복사해 주세요');
+    });
+    return;
+  }
+  if (act === 'dm-close'){ closeDm(); return; }
   if (act === 'coupon-undo'){ if (m) undoCoupon(m, el.dataset.id); return; }
   if (act === 'coupon-to-renew'){
     const ui = UI[m.id] || (UI[m.id] = { months: 3, disc: false });
@@ -1331,8 +1655,8 @@ document.addEventListener('click', function(e){
     const t = todayISO();
     const nm = {
       id:'M-' + Math.floor(1000 + Math.random() * 9000), name:'새 회원', phone:'',
-      plan:'3개월 개인운동 회원권', monthly:250000, startDate:t, endDate:addMonths(t, 3),
-      weeklyGoal:3, monthGoal:12, holds:[], attendance:[], coupons:[], renewals:[], rewards:{}, memo:''
+      plan:'3개월 개인운동 회원권', planMonths:3, startDate:t, endDate:addMonths(t, 3),
+      weeklyGoal:3, monthGoal:12, holds:[], holdReqs:[], attendance:[], coupons:[], renewals:[], rewards:{}, memo:''
     };
     S.members.push(nm); persist(); render(); openSheet(nm.id);
     toast('새 회원을 추가했습니다 · 이름을 입력해 주세요');
@@ -1370,6 +1694,22 @@ document.addEventListener('click', function(e){
   const sm = S.members.find(x => x.id === sheetId);
   if (!sm) return;
 
+  if (act === 't-hold-approve'){
+    const r = (sm.holdReqs || []).find(x => x.id === el.dataset.id);
+    if (r){
+      sm.holds.push({ id: uid(), start: r.start, days: r.days, memo: r.memo || '' });
+      sm.holdReqs = (sm.holdReqs || []).filter(x => x.id !== r.id);
+      persist(); updateDerived(); renderMember(); renderTrainerList();
+      toast('휴회 ' + r.days + '일을 확정했습니다 · 종료일 ' + fmtD(calc(sm).end));
+    }
+    return;
+  }
+  if (act === 't-hold-reject'){
+    sm.holdReqs = (sm.holdReqs || []).filter(x => x.id !== el.dataset.id);
+    persist(); updateDerived(); renderTrainerList();
+    toast('휴회 신청을 거절했습니다');
+    return;
+  }
   if (act === 't-add-hold'){
     const start = $('#shHoldStart').value, days = parseInt($('#shHoldDays').value, 10);
     if (!start || !(days > 0)){ toast('휴회 시작일과 일수를 확인해 주세요'); return; }
@@ -1410,7 +1750,7 @@ document.addEventListener('click', function(e){
   if (act === 't-coupon-use'){ persist(); useCouponInSheet(sm, el.dataset.id); return; }
   if (act === 't-coupon-undo'){
     const c = couponById(sm, el.dataset.id);
-    if (c && c.status === '사용' && !c.folded){ c.status = '보관'; delete c.usedAt; }
+    if (c && c.status !== '보관' && !c.folded){ c.status = '보관'; delete c.usedAt; delete c.requestedAt; }
     persist(); updateDerived(); renderMember(); renderTrainerList();
     toast('쿠폰을 보관으로 되돌렸습니다');
     return;
@@ -1454,7 +1794,20 @@ document.addEventListener('change', function(e){
   if (id === 'tSearch'){ searchQ = e.target.value; renderTrainerList(); }
 });
 document.addEventListener('input', function(e){
-  if (e.target.id === 'tSearch'){ searchQ = e.target.value; renderTrainerList(); }
+  if (e.target.id === 'tSearch'){ searchQ = e.target.value; renderTrainerList(); return; }
+  if (e.target.id === 'mHoldStart' || e.target.id === 'mHoldDays' || e.target.id === 'mHoldMemo'){
+    if (e.target.id === 'mHoldStart') holdDraft.start = e.target.value;
+    if (e.target.id === 'mHoldDays') holdDraft.days = e.target.value;
+    if (e.target.id === 'mHoldMemo') holdDraft.memo = e.target.value;
+    const am = activeMember();
+    const box = $('#mHoldPreview');
+    if (am && box){
+      const c = calc(am), days = Math.max(0, parseInt(holdDraft.days, 10) || 0);
+      box.textContent = (holdDraft.start && days)
+        ? '신청하면 실제 종료일 ' + fmtD(c.end) + ' → ' + fmtD(addDays(c.end, days)) + ' (+' + days + '일)'
+        : '시작일과 일수를 넣으면 종료일 미리보기가 표시됩니다.';
+    }
+  }
 });
 
 /* =========================================================
