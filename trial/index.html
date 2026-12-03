@@ -99,28 +99,26 @@
   .sec-head h2{font-size:14px;font-weight:700;letter-spacing:-.035em}
   .sec-head span{font-size:10px;font-weight:600;color:var(--muted-2);white-space:nowrap;letter-spacing:-.005em;font-variant-numeric:tabular-nums}
 
-  /* ---------- quality ---------- */
-  .facts{border-top:1px solid var(--line)}
-  .facts li{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
-  .facts b{flex:0 0 62px;font-size:13px;font-weight:700;letter-spacing:-.03em;color:var(--text)}
-  .facts span{font-size:12px;color:var(--muted);letter-spacing:-.015em;line-height:1.5}
+  /* ---------- recommend ---------- */
+  .recs{display:grid;gap:9px}
+  .recs li{
+    display:flex;align-items:flex-start;gap:11px;
+    padding:16px 16px 17px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  }
+  .recs i{flex:0 0 auto;width:5px;height:5px;margin-top:9px;border-radius:50%;background:var(--lime)}
+  .recs p{font-size:13.5px;line-height:1.55;letter-spacing:-.028em;color:#C9CED6}
+  .recs p b{color:var(--text);font-weight:600}
 
   /* ---------- price table ---------- */
   .pt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   .pt th{padding:0 0 9px;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:var(--muted-2);text-align:right;border-bottom:1px solid var(--line-2)}
   .pt th:first-child{text-align:left}
-  .pt td{padding:12px 0;font-size:13px;font-weight:700;letter-spacing:-.03em;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  .pt td{padding:12px 0;font-size:13px;font-weight:600;letter-spacing:-.03em;text-align:right;color:#DFE3E9;border-bottom:1px solid var(--line);white-space:nowrap}
   .pt tbody th{padding:12px 0;font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--muted);text-align:left;border-bottom:1px solid var(--line)}
   .pt td small{font-size:10px;font-weight:600;color:var(--muted-2);margin-left:1px}
-  .pt td.acc{color:var(--lime)}
   .tbl-note{margin-top:12px;font-size:11px;line-height:1.7;color:var(--muted-2);letter-spacing:-.01em}
   .tbl-note b{color:var(--muted);font-weight:600}
-
-  /* ---------- times ---------- */
-  .times{border-top:1px solid var(--line)}
-  .times > div{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
-  .times dt{flex:0 0 52px;font-size:12px;font-weight:700;color:var(--text);letter-spacing:-.02em}
-  .times dd{font-size:12.5px;color:var(--muted);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
 
   /* ---------- cta ---------- */
   .cta-block{margin-top:38px}
@@ -190,46 +188,33 @@
     <li><span class="n">03</span><p>정해진 루틴이 아닌 <b>현재 내 몸 상태 점검 + 맞춤 루틴 제안</b></p></li>
   </ol>
 
-  <section class="sec" aria-label="코칭 퀄리티">
+  <section class="sec" aria-label="이런 분들께 추천합니다">
     <div class="sec-head">
-      <h2>코칭 퀄리티</h2>
-      <span>1:1 전담 · 부부가 직접</span>
+      <h2>이런 분들께 추천합니다</h2>
+      <span>1:1 · 50분</span>
     </div>
-    <ul class="facts">
-      <li><b>5년 이상</b><span>2021년 오픈 이후 지금까지 1:1 PT만 운영</span></li>
-      <li><b>11년차</b><span>현장에서만 쌓은 코칭 경력</span></li>
-      <li><b>지상 5층</b><span>통창뷰 1:1 프라이빗 스튜디오</span></li>
+    <ul class="recs">
+      <li><i aria-hidden="true"></i><p>출·퇴근 후 <b>자도 먹어도 피로감이 회복 안 되는 분</b></p></li>
+      <li><i aria-hidden="true"></i><p>다이어트 주사·약 시도 후<br><b>요요 걱정과 근력을 늘려야 하는 분</b></p></li>
     </ul>
   </section>
 
   <section class="sec" aria-label="정규 PT 기본 레슨료">
     <div class="sec-head">
       <h2>정규 PT 기본 레슨료</h2>
-      <span>VAT 포함 · 1:1 기준</span>
+      <span>1회 기준 · 현금가(VAT 별도)</span>
     </div>
     <table class="pt">
       <thead>
         <tr><th scope="col">회차</th><th scope="col">해피아워</th><th scope="col">일반 PT</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">10회</th><td class="acc">550,000<small>원</small></td><td>715,000<small>원</small></td></tr>
-        <tr><th scope="row">20회</th><td class="acc">990,000<small>원</small></td><td>1,320,000<small>원</small></td></tr>
-        <tr><th scope="row">30회</th><td class="acc">1,419,000<small>원</small></td><td>1,749,500<small>원</small></td></tr>
+        <tr><th scope="row">10회</th><td>50,000<small>원/회</small></td><td>65,000<small>원/회</small></td></tr>
+        <tr><th scope="row">20회</th><td>45,000<small>원/회</small></td><td>60,000<small>원/회</small></td></tr>
+        <tr><th scope="row">30회</th><td>43,000<small>원/회</small></td><td>53,000<small>원/회</small></td></tr>
       </tbody>
     </table>
     <p class="tbl-note">해피아워는 평일 낮 시간대 레슨입니다. 체험은 15,000원이고, <b>등록은 체험해 보신 뒤에 편하게 결정</b>하시면 됩니다.</p>
-  </section>
-
-  <section class="sec" aria-label="예약 가능한 시간">
-    <div class="sec-head">
-      <h2>예약 가능한 시간</h2>
-      <span>1:1 체험 50분</span>
-    </div>
-    <dl class="times">
-      <div><dt>평일</dt><dd>10:00 – 14:00 · 20:00 – 22:00</dd></div>
-      <div><dt>토요일</dt><dd>10:00 · 14:00</dd></div>
-    </dl>
-    <p class="tbl-note">일요일·공휴일은 쉽니다. 예약창에서 원하는 시간을 고르시면 됩니다.</p>
   </section>
 
   <div class="cta-block">
