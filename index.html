@@ -54,6 +54,8 @@
     .shell{border-left:1px solid var(--line);border-right:1px solid var(--line)}
   }
   body.member-only .shell{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  /* 회원 링크 모드에서도 하단 탭(PT 회원 · 회원권)이 보이므로 탭 높이만큼 비운다 */
+  body.member-only:not(.bgm-only) .shell{padding-bottom:calc(var(--nav-h) + 36px)}
 
   /* ---------- top bar ---------- */
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(18px + env(safe-area-inset-top)) 0 18px}
