@@ -199,7 +199,7 @@
   .t-head h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.04em}
   .t-head p{margin:6px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:-.01em;line-height:1.6}
   .t-head p b{color:var(--text);font-weight:600}
-  .field{margin-bottom:12px}
+  .field{margin-bottom:9px}
   .field:last-child{margin-bottom:0}
   .label{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-bottom:7px;letter-spacing:.01em}
   .input,.textarea{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13.5px;color:var(--text);outline:none;transition:border-color .15s ease;letter-spacing:-.01em}
@@ -293,7 +293,7 @@
   }
   .bgm-sheet.on{transform:translate(-50%,0);visibility:visible;transition:transform .32s cubic-bezier(.32,.72,0,1),visibility 0s 0s}
   .bgm-grip{width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.16);margin:4px auto 14px;flex:0 0 auto}
-  .bgm-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px;flex:0 0 auto}
+  .bgm-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px;flex:0 0 auto}
   .bgm-eyebrow{margin:0 0 5px;font-size:8.5px;letter-spacing:.18em;font-weight:700;color:var(--muted-2);white-space:nowrap}
   .bgm-hd h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.03em}
   .bgm-hd h2 span{font-size:11px;font-weight:500;color:var(--muted-2);letter-spacing:0;margin-left:6px}
@@ -443,21 +443,22 @@
   }
   .sheet.on{transform:translate(-50%,0);visibility:visible;transition:transform .32s cubic-bezier(.32,.72,0,1),visibility 0s 0s}
   .sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0;flex:1 1 auto}
-  /* 시트 바닥 고정 버튼 — .btn-primary 의 flex:1 이 세로 flex 안에서 높이를 눌러 찌그러뜨리지 않게 */
-  .sheet > .btn-primary{flex:0 0 auto;width:100%;height:52px;margin-top:14px}
-  .km-row{display:flex;align-items:baseline;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+  /* 시트 안 저장 버튼 — .btn-primary 의 flex:1 이 폭을 줄이거나 높이를 눌러 찌그러뜨리지 않게 */
+  .sheet > .btn-primary,
+  .sheet-body > .btn-primary{flex:0 0 auto;width:100%;height:52px;margin-top:8px}
+  .km-row{display:flex;align-items:baseline;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:2px 14px}
   .km-row:focus-within{border-color:var(--line-2)}
-  .km-row input{flex:1;min-width:0;background:none;border:0;outline:none;font-size:26px;font-weight:700;letter-spacing:-.045em;color:var(--text);padding:8px 0;-webkit-appearance:none;appearance:none;font-variant-numeric:tabular-nums}
+  .km-row input{flex:1;min-width:0;background:none;border:0;outline:none;font-size:23px;font-weight:700;letter-spacing:-.045em;color:var(--text);padding:7px 0;-webkit-appearance:none;appearance:none;font-variant-numeric:tabular-nums}
   .km-row input::-webkit-outer-spin-button,.km-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .km-row span{font-size:12px;font-weight:600;color:var(--muted-2)}
   .km-chips{display:flex;gap:6px;margin-top:8px}
-  .km-chips button{flex:1;height:38px;border-radius:8px;border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--muted)}
+  .km-chips button{flex:1;height:34px;border-radius:8px;border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--muted)}
   .km-chips button:active{border-color:var(--line-2);color:var(--text)}
   .chk-photo{display:flex;gap:9px;align-items:center}
-  .chk-photo .pm{padding:0;width:72px;height:72px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);position:relative;flex:0 0 auto}
+  .chk-photo .pm{padding:0;width:64px;height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);position:relative;flex:0 0 auto}
   .chk-photo .pm img{width:100%;height:100%;object-fit:cover;display:block}
   .chk-photo .pm span{position:absolute;right:3px;bottom:3px;font-size:8.5px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:4px;padding:1px 5px}
-  .chk-photo .padd{width:72px;height:72px;border-radius:12px;border:1px dashed rgba(255,255,255,.2);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9.5px;font-weight:600;flex:0 0 auto}
+  .chk-photo .padd{width:64px;height:64px;border-radius:12px;border:1px dashed rgba(255,255,255,.2);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9.5px;font-weight:600;flex:0 0 auto}
   .chk-photo .padd svg{width:16px;height:16px}
   .chk-photo .padd:active{border-color:var(--line-2);color:var(--text)}
   .chk-hint{margin:8px 0 0;font-size:10px;color:var(--muted-2);line-height:1.6}
@@ -941,8 +942,8 @@
       <label class="label" for="chk-memo">한 줄 메모</label>
       <input class="input" id="chk-memo" maxlength="60" placeholder="예: 저녁 러닝 5km · 마지막 1km 페이스 업">
     </div>
+    <button type="button" class="btn-primary" id="chk-save">인증 저장</button>
   </div>
-  <button type="button" class="btn-primary" id="chk-save" style="margin-top:13px">인증 저장</button>
 </section>
 
 <!-- ================= 스토리 카드 SHEET ================= -->
