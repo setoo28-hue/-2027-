@@ -2105,8 +2105,10 @@
   /* save */
   document.getElementById("t-save").addEventListener("click", function(){
     ensureCode();
-    state.member.total = Math.max(1, num(state.member.total, 20));
-    state.member.completed = clamp(num(state.member.completed,0), 0, state.member.total);
+    /* PT 회차 0은 '회원권 회원' 표시용 — 저장해도 1회로 바뀌지 않게 한다 */
+    var tRaw = num(state.member.total, 20);
+    state.member.total = tRaw > 0 ? tRaw : 0;
+    state.member.completed = state.member.total ? clamp(num(state.member.completed,0), 0, state.member.total) : 0;
     state.exercises.forEach(function(ex){
       ex.sets = num(ex.sets,0); ex.weight = num(ex.weight,0); ex.reps = num(ex.reps,1);
     });
