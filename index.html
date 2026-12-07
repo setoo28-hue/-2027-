@@ -3288,7 +3288,7 @@
     if(el) el.innerHTML = esc(nm) + " <span>회원님</span>";
     var plan = document.getElementById("ms-plan");
     if(plan){
-      var mm = (MSRV && MSRV.months) ? MSRV.months : (MEM.start ? MEM.months : 0);
+      var mm = msEffMonths();
       plan.textContent = (MSRV && !MSRV.end)
         ? "기간 확인 중 · 센터에 확인해 주세요"
         : mm ? msPlanLabel(mm)
@@ -3335,8 +3335,13 @@
         : "시작일과 기간을 넣으면 <b>남은 기간</b>이 계산됩니다.";
     }
   }
+  function msEffMonths(){
+    if(MSRV && MSRV.months) return +MSRV.months;
+    return MEM.start ? +MEM.months : 0;
+  }
   function renderMsPlans(){
-    var cur = MEM.start ? MEM.months : 0;
+    var eff = msEffMonths();
+    var cur = MS_MONTHS.indexOf(eff) >= 0 ? eff : 0;
     document.getElementById("ms-plans").innerHTML = MS_PLANS.map(function(p){
       return '<div class="plan' + (p.months === cur ? " cur" : "") + '">' +
         '<b class="plan-b">' + p.months + '개월</b>' +
@@ -3344,7 +3349,7 @@
         '<span class="plan-p">' + fmt(p.price) + '원<small>월 ' + fmt(Math.round(p.price / p.months)) + '원</small></span>' +
       '</div>';
     }).join("");
-    document.getElementById("ms-plans-sub").textContent = cur ? "이용 중 " + cur + "개월" : "VAT 포함";
+    document.getElementById("ms-plans-sub").textContent = eff ? "이용 중 " + eff + "개월" : "VAT 포함";
   }
   function renderMsHolds(){
     var box = document.getElementById("ms-hold-list");
