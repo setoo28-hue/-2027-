@@ -3279,17 +3279,20 @@
              final: Math.max(0, plan.price - (disc ? 50000 : 0)) };
   }
   /* ---------- 렌더 ---------- */
+  function msPlanLabel(months){
+    return MS_MONTHS.indexOf(+months) >= 0 ? (months + "개월 회원권 · " + fmt(msPlan(months).price) + "원 (VAT 포함)") : (months + "개월 회원권");
+  }
   function msSyncIdentity(){
     var nm = state.member.name || "클라이짐";
     var el = document.getElementById("ms-name");
     if(el) el.innerHTML = esc(nm) + " <span>회원님</span>";
     var plan = document.getElementById("ms-plan");
     if(plan){
+      var mm = (MSRV && MSRV.months) ? MSRV.months : (MEM.start ? MEM.months : 0);
       plan.textContent = (MSRV && !MSRV.end)
         ? "기간 확인 중 · 센터에 확인해 주세요"
-        : MEM.start
-          ? MEM.months + "개월 회원권 · " + fmt(msPlan(MEM.months).price) + "원 (VAT 포함)"
-          : "회원권 기간을 등록해 주세요";
+        : mm ? msPlanLabel(mm)
+        : "회원권 기간을 등록해 주세요";
     }
     var code = document.getElementById("ad-code");
     if(code) code.textContent = state.member.code || "미발급";
@@ -3372,7 +3375,7 @@
     var c = msCalc();
     if(!c.set){ el.textContent = "회원권 기간을 먼저 설정하면 바뀌는 종료일을 미리 보여드립니다."; return; }
     if(!start || days <= 0){ el.textContent = "시작일과 일수를 넣으면 바뀌는 종료일을 미리 보여드립니다."; return; }
-    el.innerHTML = "신청하면 종료일 <b style=\"color:var(--text)\">" + msFmt(c.end) + "</b> → <b style=\"color:var(--accent)\">" + msFmt(msAddDays(c.end, days)) + "</b> (+" + days + "일)";
+    el.innerHTML = "센터 확인 후 종료일 <b style=\"color:var(--text)\">" + msFmt(c.end) + "</b> → <b style=\"color:var(--accent)\">" + msFmt(msAddDays(c.end, days)) + "</b> (+" + days + "일)";
   }
   function renderMsRenew(){
     document.getElementById("ms-months").innerHTML = MS_MONTHS.map(function(n){
@@ -3511,16 +3514,17 @@
 
   /* ---------- 신청 메시지 ---------- */
   function msMsgHead(kind){
-    var c = msCalc(), plan = msPlan(MEM.months);
+    var c = msCalc();
+    var monthsN = (MSRV && MSRV.months) ? MSRV.months : MEM.months;
     var L = ["[클라이짐 · 인스타 DM 신청]", "", "구분 : " + kind];
     L.push("회원 : " + (state.member.name || "회원") + (state.member.code ? " (" + state.member.code + ")" : ""));
     if(c.set){
-      L.push("회원권 : " + MEM.months + "개월 · " + fmt(plan.price) + "원 (VAT 포함)");
+      L.push("회원권 : " + monthsN + "개월" + (MS_MONTHS.indexOf(+monthsN) >= 0 ? " · " + fmt(msPlan(monthsN).price) + "원 (VAT 포함)" : ""));
       L.push("기간 : " + msFmt(c.start) + " ~ " + msFmt(c.end));
       if(c.holdDays) L.push("반영 휴회 : " + c.holdDays + "일");
       L.push("남은 기간 : " + (c.remain >= 0 ? "D-" + c.remain : "D+" + (-c.remain)) + " / 전체 " + c.total + "일");
     } else {
-      L.push("회원권 : 기간 미등록");
+      L.push("회원권 : " + (c.pending ? "기간 확인 필요(센터)" : "기간 미등록"));
     }
     L.push("12월 챌린지 출석 : " + chDays().length + "회");
     L.push("", "[신청 내용]");
