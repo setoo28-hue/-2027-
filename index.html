@@ -1548,24 +1548,28 @@
     var a = document.getElementById("ad-sync");
     if(a) a.textContent = txt;
   }
+  function exShape(){
+    var photos = (state.photos || []).slice(0, MAX_PHOTOS);
+    var exs = Array.isArray(state.exercises) ? state.exercises : [];
+    /* 사진·회원권 기간은 exercises jsonb에 함께 담아 기존 스키마(klygym_member_save) 그대로 저장 */
+    if(!photos.length && !state.membership) return exs;
+    var o = { items: exs, photos: photos };
+    if(state.membership) o.membership = state.membership;
+    return o;
+  }
   function dbPayload(){
     var m = state.member;
-    var photos = (state.photos || []).slice(0, MAX_PHOTOS);
-    var exs = state.exercises || [];
     return { name: m.name || "", program: m.program || "", total: num(m.total,20), completed: num(m.completed,0),
              date: m.date || "", next: m.next || "", feedback: state.feedback || "", point: state.point || "",
-             /* 사진은 exercises jsonb에 함께 담아 기존 스키마(klygym_member_save) 그대로 저장 */
-             exercises: photos.length ? { items: exs, photos: photos } : exs,
+             exercises: exShape(),
              homework: state.homework || [] };
   }
   function applyExercises(v){
-    if(Array.isArray(v)){ state.exercises = v; state.photos = []; return; }
-    if(v && Array.isArray(v.items)){
-      state.exercises = v.items;
-      state.photos = Array.isArray(v.photos) ? v.photos.slice(0, MAX_PHOTOS) : [];
-      return;
-    }
-    state.exercises = []; state.photos = [];
+    if(Array.isArray(v)){ state.exercises = v; state.photos = []; state.membership = null; return; }
+    var obj = (v && typeof v === "object") ? v : null;
+    state.exercises = (obj && Array.isArray(obj.items)) ? obj.items : [];
+    state.photos = (obj && Array.isArray(obj.photos)) ? obj.photos.slice(0, MAX_PHOTOS) : [];
+    state.membership = (obj && obj.membership && typeof obj.membership === "object") ? obj.membership : null;
   }
   function isEditingField(){
     var a = document.activeElement;
@@ -1582,6 +1586,8 @@
       applyExercises(r.exercises);
       if(Array.isArray(r.homework)) state.homework = r.homework;
       save(); renderMember();
+      /* exercises.membership(시트에서 넣은 회원권 기간)이 바뀌면 회원권 탭도 다시 그린다 */
+      if(msApplyServer(state.membership)) renderMembership();
       return;
     }
     /* 트레이너 화면에서는 회원이 체크한 숙제만 반영 */
@@ -1597,13 +1603,14 @@
     syncBusy = true;
     return sb.rpc("klygym_member_get", { p_code: state.member.code }).then(function(res){
       syncBusy = false;
-      if(res.error){ setSync(false); return; }
+      if(res.error){ setSync(false); if(memberMode && !MSRV){ MSRV_STATE = "done"; renderMembership(); } return; }
       if(!res.data){
         if(memberMode){
           /* 코드는 맞지만 아직 저장된 기록이 없음 → 남의 시안 데이터가 보이지 않게 비움 */
           state = { member: { name:"", program:"1:1 PT", total:20, completed:0, date:"", next:"", code:state.member.code },
                     exercises: [], photos: [], feedback: "", point: "", homework: [] };
           save(); renderMember();
+          MSRV = null; MSRV_STATE = "done"; renderMembership();
           setSync(true, "수업 기록 준비 중");
         } else {
           setSync(true, "새 회원 코드 · 저장 대기");
@@ -1611,7 +1618,7 @@
         return;
       }
       applyRemote(res.data); setSync(true);
-    }).catch(function(){ syncBusy = false; setSync(false); });
+    }).catch(function(){ syncBusy = false; setSync(false); if(memberMode && !MSRV){ MSRV_STATE = "done"; renderMembership(); } });
   }
   function pushState(){
     if(!sb || !state.member.code){ if(!sb) setSync(false); return Promise.resolve(false); }
@@ -1694,7 +1701,9 @@
   }
   function renderMember(){
     var m = state.member;
-    var total = Math.max(1, num(m.total, 20));
+    var totalRaw = num(m.total, 20);
+    var msOnly = totalRaw <= 0;   /* 회원권만 쓰는 회원(PT 회차 없음) */
+    var total = Math.max(1, totalRaw);
     var done = clamp(num(m.completed, 0), 0, total);
     var pct = done / total;
 
@@ -1702,15 +1711,15 @@
     document.getElementById("m-name").innerHTML = nm ? esc(nm) + ' <span>회원님</span>' : '회원님 <span>MY PAGE</span>';
     var sub = [];
     if(m.date) sub.push(dateLabel(m.date));
-    if(nm || m.date) sub.push((m.program || "1:1 PT") + " " + total + "회권");
+    if(nm || m.date) sub.push((m.program || "1:1 PT") + (msOnly ? " 회원" : " " + total + "회권"));
     if(!sub.length) sub.push("담당 코치가 첫 기록을 올리면 여기에 보입니다");
     document.getElementById("m-sub").textContent = sub.join(" · ");
 
-    document.getElementById("m-ring-num").innerHTML = done + '<small>/' + total + '</small>';
-    document.getElementById("m-progress-label").textContent = total + "회 중 " + done + "회 완료";
-    document.getElementById("m-remain").innerHTML = (total - done) > 0
+    document.getElementById("m-ring-num").innerHTML = msOnly ? "—" : done + '<small>/' + total + '</small>';
+    document.getElementById("m-progress-label").textContent = msOnly ? (m.program || "회원권") + "으로 이용 중" : total + "회 중 " + done + "회 완료";
+    document.getElementById("m-remain").innerHTML = msOnly ? "" : ((total - done) > 0
       ? "<em>" + (total - done) + "회</em> 남음"
-      : "전체 완료 🎉";
+      : "전체 완료 🎉");
     document.getElementById("m-bar").style.width = (pct * 100) + "%";
 
     var c = 2 * Math.PI * 27;
@@ -3154,6 +3163,57 @@
   var MEM = msLoad();
   function msSave(){ try{ localStorage.setItem(MEM_KEY, JSON.stringify(MEM)); }catch(e){} }
 
+  /* ---------- 서버 회원권 기간 (exercises.membership) ----------
+     시트에 적힌 운동 시작일·종료일을 계산 없이 그대로 보여준다.
+     MSRV_STATE: idle(서버 확인 전 아님) · loading(회원 링크로 확인 중) · done(확인 완료) */
+  var MSRV = null;
+  var MSRV_STATE = "idle";
+  function msApplyServer(m){
+    var st0 = MSRV_STATE;
+    MSRV_STATE = "done";
+    var before = MSRV ? JSON.stringify(MSRV) : "";
+    if(!m || typeof m !== "object"){
+      MSRV = null;
+    } else {
+      MSRV = { start:String(m.start || ""), end:String(m.end || ""), months:+m.months || 0, holds:+m.holds || 0, source:String(m.source || "") };
+      if(MSRV.start){
+        MEM.start = MSRV.start;
+        if(MS_MONTHS.indexOf(MSRV.months) >= 0) MEM.months = MSRV.months;
+        msSave();
+      }
+    }
+    return before !== (MSRV ? JSON.stringify(MSRV) : "") || st0 !== "done";
+  }
+  /* 기간을 DB에 저장: 일부 필드만 보내면 total·completed 등이 덮어써지므로 get → 병합 → save */
+  function msSaveRemote(){
+    if(!sb || !state.member.code || !MEM.start) return Promise.resolve(false);
+    var code = state.member.code;
+    var start = MEM.start, months = MEM.months, holdDays = 0;
+    MEM.holds.forEach(function(h){ holdDays += (+h.days || 0); });
+    var end = msAddDays(msAddMonths(start, months), -1);
+    if(holdDays) end = msAddDays(end, holdDays);
+    return sb.rpc("klygym_member_get", { p_code: code }).then(function(res){
+      if(res.error){ setSync(false); return false; }
+      var r = res.data || {};
+      var ex = r.exercises, base;
+      if(ex && !Array.isArray(ex) && typeof ex === "object"){ base = clone(ex); }
+      else { base = { items: Array.isArray(ex) ? ex : [], photos: [] }; }
+      if(!Array.isArray(base.items)) base.items = [];
+      if(!Array.isArray(base.photos)) base.photos = [];
+      base.membership = { start:start, end:end, months:months, holds:holdDays, source:"app" };
+      var p = { name: r.name || state.member.name || "", program: r.program || state.member.program || "회원권",
+                total: (r.total == null) ? 0 : r.total,
+                completed: (r.completed == null) ? 0 : r.completed,
+                date: r.session_date || "", next: r.next_at || "", feedback: r.feedback || "", point: r.point || "",
+                exercises: base, homework: Array.isArray(r.homework) ? r.homework : [] };
+      return sb.rpc("klygym_member_save", { p_code: code, p_state: p }).then(function(r2){
+        if(r2.error){ setSync(false); return false; }
+        state.membership = base.membership; save(); setSync(true);
+        return true;
+      });
+    }).catch(function(){ setSync(false); return false; });
+  }
+
   function msPad(n){ return ("0" + n).slice(-2); }
   function msISO(dt){ return dt.getUTCFullYear() + "-" + msPad(dt.getUTCMonth()+1) + "-" + msPad(dt.getUTCDate()); }
   function msDate(iso){ var p = String(iso || "").split("-").map(Number); return new Date(Date.UTC(p[0]||1970, (p[1]||1)-1, p[2]||1)); }
@@ -3168,6 +3228,18 @@
   function msDiff(a, b){ return Math.round((msDate(b) - msDate(a)) / 86400000); }
   function msFmt(iso){ return iso ? String(iso).replace(/-/g, ".") : "—"; }
   function msCalc(){
+    /* 회원 링크(?m=코드)에서 서버 기간을 확인 중이면 계산값을 먼저 보여주지 않는다 */
+    if(MSRV_STATE === "loading" && !MSRV) return { set:false, loading:true };
+    /* 서버(exercises.membership)에 기간이 있으면 시트 기재값을 계산 없이 그대로 쓴다 */
+    if(MSRV){
+      if(!MSRV.start || !MSRV.end) return { set:false, pending:true, start:MSRV.start || "", end:MSRV.end || "" };
+      var ts = todayISO();
+      var totalS = Math.max(1, msDiff(MSRV.start, MSRV.end) + 1);
+      var elapsedS = Math.min(totalS, Math.max(0, msDiff(MSRV.start, ts) + 1));
+      return { set:true, start:MSRV.start, end0:MSRV.end, end:MSRV.end, total:totalS, elapsed:elapsedS,
+               remain: msDiff(ts, MSRV.end), holdDays: MSRV.holds || 0, sheet:true,
+               pct: Math.max(0, Math.min(100, Math.round(elapsedS / totalS * 100))) };
+    }
     if(!MEM.start) return { set:false };
     var end0 = msAddDays(msAddMonths(MEM.start, MEM.months), -1);
     var holdDays = 0;
@@ -3181,7 +3253,9 @@
              pct: Math.max(0, Math.min(100, Math.round(elapsed / total * 100))) };
   }
   function msStatus(c){
-    if(!c.set) return { label:"기간 미등록", cls:"ghost" };
+    if(!c.set) return c.loading ? { label:"기간 확인 중", cls:"info" }
+                    : c.pending ? { label:"기간 확인 필요", cls:"warn" }
+                    : { label:"기간 미등록", cls:"ghost" };
     var t = todayISO();
     if(t < c.start) return { label:"시작 전", cls:"info" };
     if(c.remain < 0) return { label:"기간 만료", cls:"bad" };
@@ -3211,9 +3285,11 @@
     if(el) el.innerHTML = esc(nm) + " <span>회원님</span>";
     var plan = document.getElementById("ms-plan");
     if(plan){
-      plan.textContent = MEM.start
-        ? MEM.months + "개월 회원권 · " + fmt(msPlan(MEM.months).price) + "원 (VAT 포함)"
-        : "회원권 기간을 등록해 주세요";
+      plan.textContent = (MSRV && !MSRV.end)
+        ? "기간 확인 중 · 센터에 확인해 주세요"
+        : MEM.start
+          ? MEM.months + "개월 회원권 · " + fmt(msPlan(MEM.months).price) + "원 (VAT 포함)"
+          : "회원권 기간을 등록해 주세요";
     }
     var code = document.getElementById("ad-code");
     if(code) code.textContent = state.member.code || "미발급";
@@ -3250,7 +3326,10 @@
       document.getElementById("ms-end").textContent = msFmt(c.end);
       document.getElementById("ms-note").innerHTML = "남은 <b>" + Math.max(c.remain, 0) + "일</b> · 전체 " + c.total + "일" + (c.remain < 0 ? " · 재연장이 필요합니다" : "");
     } else {
-      document.getElementById("ms-note").innerHTML = "시작일과 기간을 넣으면 <b>남은 기간</b>이 계산됩니다.";
+      document.getElementById("ms-note").innerHTML = c.pending
+        ? "시트에 기간이 비어 있어 <b>센터 확인</b>이 필요합니다. 확인되면 여기에 바로 반영됩니다."
+        : c.loading ? "회원권 기간을 불러오는 중…"
+        : "시작일과 기간을 넣으면 <b>남은 기간</b>이 계산됩니다.";
     }
   }
   function renderMsPlans(){
@@ -3494,8 +3573,14 @@
     var s = document.getElementById("ms-set-start").value;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(s)){ toast("시작일을 선택해 주세요"); return; }
     MEM.start = s; MEM.months = msSetMonths; msSave();
+    /* 직접 설정한 기간이 시트값보다 우선 */
+    MSRV = null; MSRV_STATE = "done";
     msClose("ms-set-sheet"); renderMembership();
     toast("회원권 기간을 저장했어요");
+    /* 이 기기 저장 + 서버(회원 링크)에도 반영 — get → 병합 → save */
+    msSaveRemote().then(function(ok){
+      if(!ok) toast("폰에는 저장됐지만 DB 연결을 확인해 주세요");
+    });
   });
   ["ms-hold-start", "ms-hold-days"].forEach(function(id){
     var el = document.getElementById(id);
@@ -3671,6 +3756,11 @@
     renderTrainer();
     refreshShortcutLink();
     msSyncIdentity();
+    if(memberMode){
+      /* 기기에 저장돼 있던 값이 있으면 먼저 보여주고, 서버 값(exercises.membership)이 오면 바로 덮어쓴다 */
+      msApplyServer(state.membership);
+      if(sb && !MSRV) MSRV_STATE = "loading";
+    }
     renderMembership();
     if(memberMode){
       /* 회원 링크(?m=코드)로 열면 PT 회원 · 회원권 두 탭만 보여준다 */
