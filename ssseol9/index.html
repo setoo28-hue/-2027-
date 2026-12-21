@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="18:30, 딱 한 자리. · 1:1 전문 PT 클라이짐 설화쌤">
 <meta property="og:description" content="4월에 복귀한 뒤, 설화쌤 저녁 수업은 한 번도 비지 않았습니다. 이번에 처음 자리가 났습니다. 1/16 전 등록 시 1:1 PT 2회 추가.">
-<meta property="og:image" content="https://setoo28-hue.github.io/-2027-/ssseol9/hero.jpg?v=3">
+<meta property="og:image" content="https://setoo28-hue.github.io/-2027-/ssseol9/hero.jpg?v=4">
 <meta property="og:locale" content="ko_KR">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -55,14 +55,14 @@
   }
 
   /* ---------- hero ---------- */
-  .hero{position:relative;height:min(86vh,650px);min-height:540px;overflow:hidden;background:#0A0A0C}
-  .hero-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;display:block}
-  .hero::before{
-    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  .hero{position:relative;overflow:hidden;background:#0A0A0C}
+  .hero picture{display:block}
+  .hero-pic{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;object-position:100% 50%}
+  .hero-shade{
+    position:absolute;top:0;left:0;right:0;aspect-ratio:6/5;z-index:1;pointer-events:none;
     background:
-      linear-gradient(180deg,rgba(10,10,12,.84) 0%,rgba(10,10,12,.34) 12%,rgba(10,10,12,0) 26%),
-      linear-gradient(180deg,rgba(14,14,16,0) 42%,rgba(14,14,16,.62) 66%,rgba(14,14,16,.94) 86%,var(--bg) 100%),
-      linear-gradient(90deg,rgba(10,10,12,.5) 0%,rgba(10,10,12,.12) 42%,rgba(10,10,12,0) 68%);
+      linear-gradient(180deg,rgba(10,10,12,.76) 0%,rgba(10,10,12,.28) 14%,rgba(10,10,12,0) 28%),
+      linear-gradient(180deg,rgba(14,14,16,0) 64%,rgba(14,14,16,.56) 87%,var(--bg) 100%);
   }
   .hero-head{
     position:absolute;top:0;left:0;right:0;z-index:3;
@@ -79,8 +79,8 @@
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   }
   .badge i{width:5px;height:5px;border-radius:50%;background:var(--pink);flex:0 0 auto}
-  .hero-body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 22px 30px}
-  .kicker{font-size:11.5px;font-weight:700;letter-spacing:.01em;color:var(--pink);margin-bottom:12px}
+  .hero-body{position:relative;z-index:2;padding:10px 22px 6px}
+  .kicker{font-size:11.5px;font-weight:700;letter-spacing:.01em;color:var(--pink);margin-bottom:10px}
   .hero h1{font-size:clamp(43px,13.6vw,58px);line-height:1.15;letter-spacing:-.05em;font-weight:800;color:#fff}
   .hero h1 span{display:block;color:var(--pink)}
 
@@ -162,9 +162,10 @@
 
   <section class="hero" aria-label="18:30 딱 한 자리">
     <picture>
-      <source srcset="hero.webp?v=3" type="image/webp">
-      <img class="hero-pic" src="hero.jpg?v=3" width="1080" height="810" alt="클라이짐 1:1 PT 코칭 현장 — 트레이너 설화쌤이 덤벨 숄더 프레스 자세를 잡아주는 모습" fetchpriority="high">
+      <source srcset="hero.webp?v=4" type="image/webp">
+      <img class="hero-pic" src="hero.jpg?v=4" width="1080" height="810" alt="클라이짐 1:1 PT 코칭 현장 — 트레이너 설화쌤이 덤벨 숄더 프레스 자세를 잡아주는 모습" fetchpriority="high">
     </picture>
+    <span class="hero-shade" aria-hidden="true"></span>
 
     <header class="hero-head">
       <span class="wordmark">KLYGYM<small>클라이짐 헬스&amp;PT 등촌점</small></span>
